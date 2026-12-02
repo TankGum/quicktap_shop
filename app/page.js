@@ -20,6 +20,8 @@ import {
 } from '@/components/icons';
 import { localBusinessSchema, websiteSchema, faqSchema } from '@/lib/schema';
 import { parsePrice } from '@/lib/cartPricing.mjs';
+import { getAllPosts } from '@/lib/blog';
+import BlogCard from '@/components/BlogCard';
 
 // Trang chủ trước đây KHÔNG có khối metadata riêng — nó là trang DUY NHẤT của site thiếu thẻ
 // canonical, mà lại là trang quan trọng nhất. Thiếu canonical thì mọi biến thể URL cùng trỏ về
@@ -627,6 +629,30 @@ export default async function HomePage() {
       </section>
 
       {/* ============ FAQ ============ */}
+      {/* ============ BÀI VIẾT MỚI ============ */}
+      {/* Liên kết nội bộ từ trang mạnh nhất (trang chủ) sang blog — cách nhanh nhất để Google
+          tìm và đánh giá cao bài mới. Không có bài thì không hiện khối. */}
+      {getAllPosts().length > 0 && (
+        <section className="section section-alt" id="blog">
+          <div className="container">
+            <Reveal as="header" className="section-head">
+              <p className="kicker">Blog</p>
+              <h2>Kinh nghiệm tăng đánh giá cho quán</h2>
+            </Reveal>
+            <ul className="blog-list">
+              {getAllPosts().slice(0, 3).map((p, i) => (
+                <Reveal as="li" key={p.slug} className="blog-card" delay={i * 60}>
+                  <BlogCard post={p} as="h3" />
+                </Reveal>
+              ))}
+            </ul>
+            <Reveal as="p" className="products-note" delay={120}>
+              <Link href="/blog">Xem tất cả bài viết →</Link>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       <section className="section" id="faq">
         {/* .faq-layout: desktop chia hai cột, tiêu đề trái — danh sách phải (xem globals.css). */}
         <div className="container faq-layout">

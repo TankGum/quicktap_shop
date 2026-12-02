@@ -30,6 +30,7 @@ const SECTION_LINKS = [
   { href: '/thiet-ke-rieng', label: 'Thiết kế riêng', hot: true },
   { href: '/#loi-ich', label: 'Lợi ích' },
   { href: '/#faq', label: 'Câu hỏi' },
+  { href: '/blog', label: 'Blog' },
   // Trang riêng, không phải khối trên trang chủ — sáng lên qua isActive() như "Thiết kế riêng".
   { href: '/lien-he', label: 'Liên hệ' },
 ];
