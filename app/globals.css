@@ -2260,7 +2260,10 @@ a.product-split-media:hover svg { transform: scale(1.03); }
   padding-bottom: clamp(32px, 5vw, 48px);
 }
 @media (min-width: 700px) {
-  .footer-top { grid-template-columns: 1.3fr repeat(3, auto); gap: 24px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+}
+@media (min-width: 1000px) {
+  .footer-top { grid-template-columns: 1.3fr repeat(4, auto); gap: 24px; }
 }
 
 .footer-brand-block .brand { margin-right: 0; }
@@ -4503,3 +4506,111 @@ select.ck-input {
   line-height: 1.5;
 }
 .ck-sum-monthly b { color: var(--ink); }
+
+/* Cột "Cùng nhà QuickTap" trong footer: tên + mô tả ngắn xếp chồng trong cùng một link. */
+.footer-col-family a { display: grid; gap: 1px; padding: 5px 0; max-width: 15rem; }
+.footer-col-family .footer-col-note { padding: 0; font-size: .78rem; line-height: 1.4; }
+
+/* ---------- Blog (app/blog, lib/blog.js) ---------- */
+.blog-list { display: grid; gap: 16px; }
+@media (min-width: 720px) { .blog-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .blog-list { grid-template-columns: repeat(3, 1fr); } }
+.blog-card { display: flex; }
+.blog-card-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+  color: inherit;
+  text-decoration: none;
+  transition: background .2s var(--ease), transform .2s var(--ease);
+}
+.section-alt .blog-card-link { background: var(--surface); }
+.blog-card-link:hover { background: #eef1f5; transform: translateY(-2px); }
+.blog-card-title { font-size: 1.18rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+.blog-card-desc { color: var(--ink-2); font-size: .94rem; line-height: 1.55; }
+.blog-card-more { margin-top: auto; padding-top: .4rem; color: var(--accent-ink); font-size: .9rem; font-weight: 600; }
+.blog-meta { color: var(--ink-3); font-size: .82rem; }
+.blog-meta-hero { margin-top: .9rem; font-size: .9rem; }
+.blog-empty { color: var(--ink-3); text-align: center; }
+.blog-more-title { font-size: 1.4rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: 1.2rem; }
+
+.blog-hero h1 { max-width: 22em; margin-inline: auto; }
+.blog-section { padding-top: clamp(16px, 3vw, 32px); }
+.blog-layout { display: grid; gap: 28px; }
+@media (min-width: 1000px) {
+  .blog-layout { grid-template-columns: 220px minmax(0, 720px); justify-content: center; gap: 48px; }
+  .blog-toc { position: sticky; top: 100px; align-self: start; }
+}
+.blog-toc { font-size: .88rem; }
+.blog-toc-title { font-weight: 700; margin-bottom: .5rem; }
+.blog-toc ol { list-style: decimal; padding-left: 1.2rem; display: grid; gap: .35rem; color: var(--ink-3); }
+.blog-toc a { color: var(--ink-2); text-decoration: none; line-height: 1.4; }
+.blog-toc a:hover { color: var(--accent); }
+@media (max-width: 999px) {
+  .blog-toc { padding: 16px 18px; border-radius: var(--radius-sm); background: var(--bg-alt); }
+}
+
+.blog-article { min-width: 0; max-width: 720px; }
+.blog-body { color: var(--ink-2); font-size: 1.04rem; line-height: 1.75; }
+.blog-body > * + * { margin-top: 1em; }
+.blog-body h2 {
+  margin-top: 2em;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  scroll-margin-top: 100px;
+}
+.blog-body h3 { margin-top: 1.6em; color: var(--ink); font-size: 1.15rem; font-weight: 700; letter-spacing: -.015em; }
+.blog-body strong { color: var(--ink); font-weight: 600; }
+.blog-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.blog-body ul, .blog-body ol { padding-left: 1.35rem; display: grid; gap: .45em; }
+.blog-body ul { list-style: disc; }
+.blog-body ol { list-style: decimal; }
+.blog-body li::marker { color: var(--ink-3); }
+.blog-body blockquote {
+  padding: .9rem 1.1rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.blog-body blockquote > * + * { margin-top: .6em; }
+.blog-body code { padding: .1em .35em; border-radius: 6px; background: var(--bg-alt); font-size: .9em; }
+.blog-body table { width: 100%; border-collapse: collapse; font-size: .94rem; display: block; overflow-x: auto; }
+.blog-body th, .blog-body td { padding: .6rem .7rem; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; }
+.blog-body th { color: var(--ink); font-weight: 600; background: var(--bg-alt); }
+
+.blog-cta {
+  margin-top: 2.6rem;
+  padding: 26px 26px 24px;
+  border-radius: var(--radius);
+  background: var(--panel-ink);
+  color: #f5f5f7;
+}
+.blog-cta-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: .5rem; color: #fff; }
+.blog-cta p { line-height: 1.6; color: #d2d2d7; }
+.blog-cta b { color: #fff; }
+.blog-cta-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+.blog-cta .btn-primary { background: #fff; color: var(--ink); }
+.blog-cta .btn-primary:hover { background: #e8e8ed; }
+.blog-cta .btn-ghost { background: rgba(255,255,255,.12); color: #fff; }
+.blog-cta .btn-ghost:hover { background: rgba(255,255,255,.2); }
+
+/* Thẻ bài có ảnh bìa (components/BlogCard.jsx) */
+.blog-card-media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--line-2); }
+.blog-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.blog-card-link:hover .blog-card-media img { transform: scale(1.03); }
+.blog-card-body { display: flex; flex-direction: column; gap: .45rem; flex: 1; padding: 20px 22px 20px; }
+.blog-card-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Ảnh bìa trên trang bài viết + ảnh trong bài */
+.blog-cover { margin: clamp(22px, 4vw, 36px) auto 0; max-width: 920px; overflow: hidden; border-radius: var(--radius-lg); }
+.blog-cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.blog-body .blog-figure { margin: 1.6em 0; }
+.blog-figure img { width: 100%; height: auto; border-radius: var(--radius); background: var(--line-2); }
+.blog-figure figcaption { margin-top: .55rem; color: var(--ink-3); font-size: .85rem; line-height: 1.45; text-align: center; }

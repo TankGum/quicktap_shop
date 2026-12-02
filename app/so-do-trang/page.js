@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import { products } from '@/data/products';
 import { getVariantsByProduct } from '@/lib/airtable';
+import { getAllPosts } from '@/lib/blog';
 
 // Bản đồ trang web dành cho NGƯỜI đọc. Khác với /sitemap.xml (app/sitemap.js) vốn chỉ dành
 // cho máy tìm kiếm — trang này liệt kê cả các khối nội dung trên trang chủ, thứ không bao giờ
@@ -92,6 +93,16 @@ export default async function SiteMapPage() {
               <ul>
                 <li><Link href="/thiet-ke-rieng">Thiết kế riêng — tự xem trước logo trên sản phẩm</Link></li>
                 <li><Link href="/lien-he">Liên hệ đặt hàng</Link></li>
+              </ul>
+            </section>
+
+            <section className="sitemap-group">
+              <h2>Blog</h2>
+              <ul>
+                <li><Link href="/blog">Tất cả bài viết</Link></li>
+                {getAllPosts().map((p) => (
+                  <li key={p.href}><Link href={p.href}>{p.title}</Link></li>
+                ))}
               </ul>
             </section>
 

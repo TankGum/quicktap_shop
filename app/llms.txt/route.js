@@ -17,6 +17,7 @@ import { products } from '@/data/products';
 import { siteConfig } from '@/lib/siteConfig';
 import { getVariantsByProduct } from '@/lib/airtable';
 import { hasMonthlyPlan } from '@/lib/cartPricing.mjs';
+import { getAllPosts } from '@/lib/blog';
 
 export const dynamic = 'force-static';
 
@@ -83,6 +84,20 @@ export async function GET() {
     `- Điện thoại: ${siteConfig.phoneDisplay}`,
     `- Zalo: ${siteConfig.zaloHref}`,
     ...(siteConfig.legal.email ? [`- Email: ${siteConfig.legal.email}`] : []),
+    '',
+    // Bài hướng dẫn — đúng loại nội dung trợ lý AI hay trích dẫn khi người dùng hỏi "làm sao
+    // tăng đánh giá Google Maps".
+    ...(getAllPosts().length
+      ? [
+          '## Bài viết hướng dẫn',
+          '',
+          ...getAllPosts().map((p) => `- [${p.title}](${u(p.href)})${p.description ? `: ${p.description}` : ''}`),
+          '',
+        ]
+      : []),
+    '## Cùng nhà QuickTap',
+    '',
+    ...siteConfig.sisterSites.map((s) => `- [${s.name}](${s.url}): ${s.desc}`),
     '',
     '## Dữ liệu máy đọc',
     '',

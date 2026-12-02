@@ -26,6 +26,7 @@ const NAV_COLUMN = [
   { href: '/#cach-hoat-dong', label: 'Cách hoạt động' },
   { href: '/#loi-ich', label: 'Lợi ích' },
   { href: '/#faq', label: 'Câu hỏi thường gặp' },
+  { href: '/blog', label: 'Blog' },
 ];
 
 export default function Footer() {
@@ -61,6 +62,17 @@ export default function Footer() {
             <p className="footer-col-title">Điều hướng</p>
             {NAV_COLUMN.map((l) => (
               <Link key={l.href} href={l.href}>{l.label}</Link>
+            ))}
+          </div>
+
+          {/* Cùng nhà QuickTap — link ra site khác nên mở tab mới; KHÔNG nofollow vì cùng chủ. */}
+          <div className="footer-col footer-col-family">
+            <p className="footer-col-title">Cùng nhà QuickTap</p>
+            {siteConfig.sisterSites.map((s) => (
+              <a key={s.url} href={s.url} target="_blank" rel="noopener" title={s.desc}>
+                {s.name}
+                <span className="footer-col-note">{s.desc}</span>
+              </a>
             ))}
           </div>
 
