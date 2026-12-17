@@ -43,4 +43,4 @@ Lưu ý: mời là mời, không kèm quà tặng hay giảm giá cho việc đ�
 
 ## Kết
 
-Giữ khách quen không cần phần mềm đắt tiền, cần **sự để ý**. Cùng với một hồ sơ Google chỉn chu và đánh giá thật đều đặn — xem [10 ý tưởng marketing chi phí thấp](/blog/y-tuong-marketing-quan-cafe) — quán nhỏ hoàn toàn cạnh tranh được với chuỗi lớn.
+Giữ khách quen không cần phần mềm đắt tiền, cần **sự để ý**. Cùng với một hồ sơ Google chỉn chu và đánh giá thật đều đặn — xem [10 ý tưởng marketing chi phí thấp](/blog/y-tuong-marketing-quan-cafe) — quán nhỏ hoàn toàn cạnh tranh được với chuỗi lớn. Làm khách sạn, homestay thì các điểm chạm khác hẳn quán ăn — xem [trải nghiệm khách lưu trú từ lúc đặt phòng đến khi trả phòng](https://quicktaphospitality.com/blog/trai-nghiem-khach-luu-tru).

@@ -36,6 +36,8 @@ Vì vậy cách an toàn nhất: **menu QR là chính, vẫn giữ vài cuốn m
 
 Tấm standee trên bàn có thể làm nhiều hơn một việc: một mặt để xem menu, một mặt để **đánh giá quán** — hoặc một mã dẫn tới trang có cả hai lựa chọn. Thời điểm khách đã ăn xong, ngồi chờ thanh toán chính là lúc dễ mời đánh giá nhất.
 
+Khách sạn, homestay dùng mã QR theo cách tương tự: [gọi dịch vụ phòng bằng mã QR](https://quicktaphospitality.com/blog/goi-dich-vu-bang-ma-qr-trong-khach-san) hay [mã QR Wi-Fi cho khách](https://quicktaphospitality.com/blog/ma-qr-wifi-cho-khach-san-homestay).
+
 ![Standee mã QR TripAdvisor trên bàn](https://res.cloudinary.com/dafrqitiv/image/upload/v1787668719/quicktap-products/attkEjyDi0cr4FY6y.jpg "Standee để bàn có mã QR và chip NFC — khách quét hoặc chạm đều được")
 
 [Standee của QuickTapReview](/san-pham/standee) có cả mã QR lẫn chip NFC, in được hai mặt, và đổi được đường link bất cứ lúc nào. Tìm hiểu thêm về [khác biệt giữa NFC và QR](/blog/the-nfc-la-gi).

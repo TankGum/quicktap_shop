@@ -42,10 +42,12 @@ Nói với **mọi khách**, không chỉ khách trông vui vẻ. Chính sách c
 
 ## Trả lời đánh giá — bằng ngôn ngữ của khách
 
-Khách nước ngoài viết tiếng Anh thì trả lời bằng tiếng Anh. Câu trả lời nên nhắc tới chi tiết cụ thể khách đã kể (bữa sáng, view, nhân viên), để người đọc thấy đây không phải câu trả lời dán sẵn. Với đánh giá xấu, xem [mẫu câu trả lời](/blog/tra-loi-danh-gia-xau-google-maps).
+Khách nước ngoài viết tiếng Anh thì trả lời bằng tiếng Anh. Câu trả lời nên nhắc tới chi tiết cụ thể khách đã kể (bữa sáng, view, nhân viên), để người đọc thấy đây không phải câu trả lời dán sẵn. Với đánh giá xấu, xem [mẫu câu trả lời](/blog/tra-loi-danh-gia-xau-google-maps). Bên QuickTap Hospitality có sẵn [mẫu câu trả lời đánh giá khách sạn cho cả review khen lẫn chê](https://quicktaphospitality.com/blog/tra-loi-danh-gia-khach-san) và [mẫu câu tiếng Anh, tiếng Trung cho lễ tân](https://quicktaphospitality.com/blog/mau-cau-tieng-anh-tieng-trung-cho-le-tan).
 
 ## Đừng quên những điều cơ bản
 
 Đánh giá tốt đến từ trải nghiệm tốt. Những thứ khách hay phàn nàn nhất ở cơ sở lưu trú thường là: phòng không giống ảnh, Wi-Fi yếu, nước nóng chập chờn, tiếng ồn, nhận phòng chậm. Sửa được một trong những điểm này đôi khi hiệu quả hơn bất kỳ chiến dịch xin đánh giá nào.
 
-Nếu bạn vận hành khách sạn, homestay muốn khách gọi dịch vụ phòng bằng mã QR, xem thêm sản phẩm cùng nhà [QuickTap Hospitality](https://quicktaphospitality.com/).
+Muốn biết khách hay vấp ở đâu trước khi họ viết đánh giá, xem bài [khảo sát ý kiến khách lưu trú: hỏi gì, hỏi lúc nào](https://quicktaphospitality.com/blog/khao-sat-y-kien-khach-luu-tru) và [cách xin đánh giá Google, Booking đúng luật chơi cho khách sạn nhỏ](https://quicktaphospitality.com/blog/tang-danh-gia-google-booking-cho-khach-san).
+
+Nếu bạn vận hành khách sạn, homestay muốn khách [gọi dịch vụ phòng bằng mã QR](https://quicktaphospitality.com/blog/goi-dich-vu-bang-ma-qr-trong-khach-san), xem thêm sản phẩm cùng nhà [QuickTap Hospitality](https://quicktaphospitality.com/).

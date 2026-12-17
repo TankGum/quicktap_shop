@@ -47,6 +47,8 @@ Tin tốt là khách hài lòng thường sẵn lòng đánh giá; cái thiếu 
 
 Cách này chậm hơn mua review vài tuần đầu, nhưng mỗi đánh giá đều thật, không bao giờ bị gỡ, và tiếp tục tăng đều theo số khách mỗi ngày.
 
+Riêng khách sạn còn phải tính thêm luật của Booking.com, Tripadvisor — xem [cách xin đánh giá Google, Booking đúng luật chơi cho khách sạn nhỏ](https://quicktaphospitality.com/blog/tang-danh-gia-google-booking-cho-khach-san).
+
 ## Kết luận
 
 Không nên mua đánh giá Google. Tiền bỏ ra có thể mất trắng, và hồ sơ của quán chịu rủi ro lâu dài. Thay vào đó, hãy làm cho việc đánh giá **dễ tới mức khách không có lý do để từ chối**. [Bảng NFC](/san-pham/bang-nfc) và [standee QR](/san-pham/standee) của QuickTapReview được làm đúng cho việc đó — mời mọi khách, không chọn lọc, không đổi quà.

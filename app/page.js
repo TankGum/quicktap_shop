@@ -649,6 +649,14 @@ export default async function HomePage() {
             <Reveal as="p" className="products-note" delay={120}>
               <Link href="/blog">Xem tất cả bài viết →</Link>
             </Reveal>
+            {/* Cùng nhà QuickTap: trỏ sang blog của site lưu trú (link thường, không nofollow — cùng
+                chủ). Hai blog bổ trợ chủ đề cho nhau: bên này quán ăn, bên kia vận hành lưu trú. */}
+            <Reveal as="p" className="products-note" delay={160}>
+              Làm khách sạn, homestay? Đọc thêm{' '}
+              <a href="https://quicktaphospitality.com/blog/" target="_blank" rel="noopener">
+                blog vận hành khách sạn, homestay của QuickTap Hospitality
+              </a>.
+            </Reveal>
           </div>
         </section>
       )}

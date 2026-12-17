@@ -37,7 +37,7 @@ Vì không phải máy nào cũng có NFC, bảng đánh giá tốt luôn có **
 | Cần ánh sáng | Không | Có — quán tối thì khó quét |
 | Máy hỗ trợ | Máy có NFC | Gần như mọi máy có camera |
 
-Hai cách bổ sung cho nhau. NFC nhanh và "có cảm giác vui" hơn — nhiều khách chạm thử chỉ vì tò mò — còn QR là lưới an toàn cho mọi máy còn lại.
+Hai cách bổ sung cho nhau. NFC nhanh và "có cảm giác vui" hơn — nhiều khách chạm thử chỉ vì tò mò — còn QR là lưới an toàn cho mọi máy còn lại. So sánh chi tiết cho bối cảnh phòng khách sạn có ở bài [thẻ QR hay NFC cho khách sạn](https://quicktaphospitality.com/blog/qr-hay-nfc-cho-khach-san).
 
 ## Vì sao quán dùng thẻ NFC để xin đánh giá?
 
@@ -51,4 +51,4 @@ Thêm một lợi ích ít người để ý: link trong chip **thay đổi đư
 - **Ốp lưng dày hoặc có tấm kim loại** có thể làm điện thoại khó đọc. Khách chỉ cần dùng mã QR thay thế.
 - **Đặt ở nơi khách cầm điện thoại**: mặt bàn, quầy thu ngân, đầu giường khách sạn.
 
-Muốn xem thực tế trông như thế nào, tham khảo [bảng NFC 10x10 dán quầy](/san-pham/bang-nfc) và [standee để bàn A6](/san-pham/standee).
+Muốn xem thực tế trông như thế nào, tham khảo [bảng NFC 10x10 dán quầy](/san-pham/bang-nfc) và [standee để bàn A6](/san-pham/standee). Còn thẻ NFC đặt đầu giường để khách gọi dịch vụ phòng thì xem [thẻ NFC, bảng QR cho khách sạn](https://quicktaphospitality.com/giai-phap/the-nfc-qr-cho-khach-san) của QuickTap Hospitality.

@@ -65,4 +65,6 @@ Số lượng và điểm đánh giá là một phần của cách Google xếp 
 
 Ai cũng có thể **đề xuất chỉnh sửa** hồ sơ của quán trên Google Maps, và đôi khi đề xuất sai vẫn được áp dụng. Đặt lịch mỗi tháng mở hồ sơ ra xem lại tên, giờ, số điện thoại, ghim bản đồ một lượt.
 
+Kinh doanh lưu trú thì hồ sơ có thêm vài mục riêng (hạng sao, tiện nghi, giờ nhận/trả phòng) — xem [tối ưu Google Business Profile cho khách sạn, homestay](https://quicktaphospitality.com/blog/toi-uu-google-business-khach-san-homestay) bên QuickTap Hospitality.
+
 Khi hồ sơ đã chỉn chu, việc còn lại là có thêm đánh giá thật. Một tấm [bảng NFC ở quầy](/san-pham/bang-nfc) hay [standee trên bàn](/san-pham/standee) giúp khách đánh giá chỉ bằng một chạm.
