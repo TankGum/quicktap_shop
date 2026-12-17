@@ -23,6 +23,8 @@ Vì vậy, việc đáng làm nhất là **trả lời cho khéo**.
 4. **Nói rõ quán sẽ làm gì**: đã nhắc nhân viên, đã đổi công thức, đã kiểm tra lại máy lạnh…
 5. **Mời nói chuyện riêng** qua số điện thoại hoặc Zalo để xử lý chi tiết, thay vì kể lể trên mạng.
 
+Khách sạn, homestay có thể xem thêm [5 bước xử lý phàn nàn của khách lưu trú](https://quicktaphospitality.com/blog/xu-ly-phan-nan-cua-khach-luu-tru) — xử lý ngay lúc khách còn ở thì thường không còn đánh giá xấu nào để trả lời.
+
 ## Những điều không nên làm
 
 - Không đổ lỗi cho khách ("Do anh đến giờ cao điểm…").
@@ -49,6 +51,8 @@ Vì vậy, việc đáng làm nhất là **trả lời cho khéo**.
 > Cảm ơn anh/chị đã để lại đánh giá. Tụi em đã kiểm tra nhưng chưa tìm thấy thông tin về lần ghé quán mà anh/chị mô tả. Anh/chị nhắn giúp tụi em qua [số điện thoại] để kiểm tra lại cho chính xác nhé.
 
 ![Standee TripAdvisor đặt trên quầy khách sạn](https://res.cloudinary.com/dafrqitiv/image/upload/v1795595180/quicktap-custom-designs/attVch8oU8NpXamNL.jpg "Càng nhiều đánh giá thật từ khách hài lòng, một đánh giá xấu càng ít nổi bật")
+
+Bộ mẫu câu riêng cho ngành lưu trú (phòng ồn, nhận phòng trễ, ảnh không giống thật) có ở bài [cách trả lời đánh giá khách sạn](https://quicktaphospitality.com/blog/tra-loi-danh-gia-khach-san).
 
 ## Cách tốt nhất để "pha loãng" đánh giá xấu
 

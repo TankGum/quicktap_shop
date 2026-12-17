@@ -40,6 +40,8 @@ QuickTapReview có hai kiểu: **bảng 10x10 cm dán tường, quầy** và **s
 
 ![Standee in logo khách sạn đặt ở quầy lễ tân](https://res.cloudinary.com/dafrqitiv/image/upload/v1790340022/quicktap-custom-designs/att3d2AxhUdA84Jfn.jpg "Standee in theo logo riêng của khách sạn")
 
+Đặt thẻ trong phòng khách sạn để khách gọi dịch vụ (không phải để xin đánh giá) thì bài toán khác một chút — xem [thẻ QR hay NFC cho khách sạn: nên chọn loại nào?](https://quicktaphospitality.com/blog/qr-hay-nfc-cho-khach-san).
+
 ## Nên đặt bao nhiêu cái?
 
 | Loại quán | Gợi ý |
