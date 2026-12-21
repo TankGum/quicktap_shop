@@ -4614,3 +4614,15 @@ select.ck-input {
 .blog-body .blog-figure { margin: 1.6em 0; }
 .blog-figure img { width: 100%; height: auto; border-radius: var(--radius); background: var(--line-2); }
 .blog-figure figcaption { margin-top: .55rem; color: var(--ink-3); font-size: .85rem; line-height: 1.45; text-align: center; }
+
+/* ============ Lưới bài Instagram (components/InstagramFeed.jsx) ============ */
+.ig-feed + .ig-feed { margin-top: 48px; }
+.ig-feed-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+.ig-feed-head h3 { font-size: 22px; letter-spacing: var(--tracking-sub); }
+.ig-feed-head a { color: var(--accent-ink); }
+.ig-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 600px) { .ig-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 960px) { .ig-grid { grid-template-columns: repeat(6, 1fr); } }
+.ig-grid a { display: block; overflow: hidden; border-radius: var(--radius-sm); }
+.ig-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .3s var(--ease); }
+.ig-grid a:hover img { transform: scale(1.04); }

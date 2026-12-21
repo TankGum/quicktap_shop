@@ -9,6 +9,7 @@ import HeroCarousel3D from '@/components/HeroCarousel3D';
 import CustomDesignsGallery from '@/components/CustomDesignsGallery';
 import Standee3D from '@/components/Standee3D';
 import { NfcPlateArt, StandeeArt } from '@/components/illustrations';
+import InstagramFeed from '@/components/InstagramFeed';
 import { siteConfig } from '@/lib/siteConfig';
 import { products } from '@/data/products';
 import { standeeModels } from '@/data/standee3d';
@@ -660,6 +661,8 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <InstagramFeed />
 
       <section className="section" id="faq">
         {/* .faq-layout: desktop chia hai cột, tiêu đề trái — danh sách phải (xem globals.css). */}
