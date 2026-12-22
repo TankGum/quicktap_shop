@@ -3,6 +3,7 @@ import Reveal from '@/components/Reveal';
 import { products } from '@/data/products';
 import { getVariantsByProduct } from '@/lib/airtable';
 import { getAllPosts } from '@/lib/blog';
+import { stories } from '@/data/kham-pha';
 
 // Bản đồ trang web dành cho NGƯỜI đọc. Khác với /sitemap.xml (app/sitemap.js) vốn chỉ dành
 // cho máy tìm kiếm — trang này liệt kê cả các khối nội dung trên trang chủ, thứ không bao giờ
@@ -93,6 +94,16 @@ export default async function SiteMapPage() {
               <ul>
                 <li><Link href="/thiet-ke-rieng">Thiết kế riêng — tự xem trước logo trên sản phẩm</Link></li>
                 <li><Link href="/lien-he">Liên hệ đặt hàng</Link></li>
+              </ul>
+            </section>
+
+            <section className="sitemap-group">
+              <h2>Khám phá</h2>
+              <ul>
+                <li><Link href="/kham-pha">Tất cả câu chuyện</Link></li>
+                {stories.map((st) => (
+                  <li key={st.slug}><Link href={`/kham-pha/${st.slug}`}>{st.title}</Link></li>
+                ))}
               </ul>
             </section>
 

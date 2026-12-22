@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { siteConfig } from '@/lib/siteConfig';
 import { NfcWaveIcon, PhoneIcon } from './icons';
 import { products } from '@/data/products';
+import SocialLinks from './SocialLinks';
 
 // Tham khảo bố cục footer kiểu SaaS hiện đại (thẻ trắng: logo + mô tả bên trái, các cột link
 // bên phải, đường kẻ, dòng bản quyền) + chữ thương hiệu khổng lồ phía dưới làm hoạ tiết.
@@ -26,6 +27,7 @@ const NAV_COLUMN = [
   { href: '/#cach-hoat-dong', label: 'Cách hoạt động' },
   { href: '/#loi-ich', label: 'Lợi ích' },
   { href: '/#faq', label: 'Câu hỏi thường gặp' },
+  { href: '/kham-pha', label: 'Khám phá' },
   { href: '/blog', label: 'Blog' },
 ];
 
@@ -49,6 +51,7 @@ export default function Footer() {
             <p className="footer-desc">
               Bảng NFC &amp; standee QR giúp quán tăng đánh giá 5 sao chỉ với 1 chạm.
             </p>
+            <SocialLinks variant="round" />
           </div>
 
           <div className="footer-col">

@@ -147,6 +147,24 @@ const faqs = [
   },
 ];
 
+// Sản phẩm cùng nhà ở QuickTap Hospitality (mô tả theo quicktaphospitality.com, xem 22/12/2026).
+const ecosystem = [
+  {
+    tag: 'QuickTap Hospitality',
+    title: 'Bảng QR/NFC gọi dịch vụ',
+    desc: 'Đặt ở đầu giường hoặc quầy lễ tân. Khách chạm là gửi yêu cầu, lễ tân nhận ngay trên điện thoại. Không cần cài app.',
+    cta: 'Xem bảng gọi dịch vụ',
+    href: 'https://quicktaphospitality.com/',
+  },
+  {
+    tag: 'QuickTap Hospitality',
+    title: 'Trợ lý AI Tapi',
+    desc: 'Trả lời khách bằng tiếng Việt, English và 中文 từ thông tin của chính cơ sở. Không biết thì mời khách hỏi lễ tân.',
+    cta: 'Gặp Tapi',
+    href: 'https://quicktaphospitality.com/',
+  },
+];
+
 export default async function HomePage() {
   // Lấy ảnh thật của từng dòng sản phẩm (ảnh đầu tiên có trong Airtable) để làm ảnh giới
   // thiệu — dùng chung cho cả hero lẫn phần "SẢN PHẨM" bên dưới; chưa có ảnh thì rơi về hình
@@ -435,6 +453,28 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+        </div>
+
+        {/* Cùng hệ sinh thái QuickTap: các sản phẩm của QuickTap Hospitality (site riêng, cùng chủ).
+            Link ra ngoài, mở tab mới, KHÔNG nofollow. Mô tả lấy từ quicktaphospitality.com. */}
+        <div className="container">
+          <Reveal as="header" className="section-head eco-head">
+            <p className="kicker">Cùng hệ sinh thái QuickTap</p>
+            <h3 className="eco-title">Quán ăn, khách sạn, homestay: một cách làm, nhiều sản phẩm</h3>
+          </Reveal>
+          <ul className="eco-grid">
+            {ecosystem.map((e, i) => (
+              <Reveal as="li" key={e.href} delay={i * 80}>
+                <a className="eco-card" href={e.href} target="_blank" rel="noopener">
+                  <span className="eco-tag">{e.tag}</span>
+                  <strong>{e.title}</strong>
+                  <span className="eco-desc">{e.desc}</span>
+                  <span className="eco-more">{e.cta} ↗</span>
+                </a>
+              </Reveal>
+            ))}
+          </ul>
+          <p className="eco-foot"><Link href="/kham-pha/cung-nha-quicktap">Xem cách các sản phẩm QuickTap làm việc cùng nhau →</Link></p>
         </div>
       </section>
 

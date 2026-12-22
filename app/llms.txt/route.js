@@ -18,6 +18,7 @@ import { siteConfig } from '@/lib/siteConfig';
 import { getVariantsByProduct } from '@/lib/airtable';
 import { hasMonthlyPlan } from '@/lib/cartPricing.mjs';
 import { getAllPosts } from '@/lib/blog';
+import { stories } from '@/data/kham-pha';
 
 export const dynamic = 'force-static';
 
@@ -95,6 +96,10 @@ export async function GET() {
           '',
         ]
       : []),
+    '## Khám phá',
+    '',
+    ...stories.map((st) => `- [${st.title}](${u(`/kham-pha/${st.slug}`)}): ${st.lead}`),
+    '',
     '## Cùng nhà QuickTap',
     '',
     ...siteConfig.sisterSites.map((s) => `- [${s.name}](${s.url}): ${s.desc}`),

@@ -209,6 +209,160 @@
    "license": "cc0",
    "license_version": "1.0",
    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "quay-ca-phe": {
+   "file": "/assets/kham-pha/quay-ca-phe.webp",
+   "title": "Classy coffee house (Unsplash).jpg",
+   "creator": "Redd Angelo reddangelo16",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Classy_coffee_house_(Unsplash).jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "quay-bar": {
+   "file": "/assets/kham-pha/quay-bar.webp",
+   "title": "Samantta Välitie 1 Oulu 20230509.jpg",
+   "creator": "Estormiz",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Samantta_V%C3%A4litie_1_Oulu_20230509.jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "cua-hang-nhieu-mau": {
+   "file": "/assets/kham-pha/cua-hang-nhieu-mau.webp",
+   "title": "Signs-1130121, Dingle, Co. Kerry, Ireland.jpg",
+   "creator": "Mucklagh",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Signs-1130121,_Dingle,_Co._Kerry,_Ireland.jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "sanh-khach-san-cafe": {
+   "file": "/assets/kham-pha/sanh-khach-san-cafe.webp",
+   "title": "New Arbat Avenue 32 2023-04 hotel lobby interior 3.tiff",
+   "creator": "Svetlov Artem",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:New_Arbat_Avenue_32_2023-04_hotel_lobby_interior_3.tiff",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "sanh-khach-san-co-dien": {
+   "file": "/assets/kham-pha/sanh-khach-san-co-dien.webp",
+   "title": "Interior of the Ahwahnee Hotel 02.jpg",
+   "creator": "EF5",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Interior_of_the_Ahwahnee_Hotel_02.jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "le-tan-khach-san": {
+   "file": "/assets/kham-pha/le-tan-khach-san.webp",
+   "title": "2026 Hotel Karelia 1.jpg",
+   "creator": "Михаил Семёнов",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:2026_Hotel_Karelia_1.jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "tiem-toc-noi-that": {
+   "file": "/assets/kham-pha/tiem-toc-noi-that.webp",
+   "title": "Hair salon - Arlington, MA.jpg",
+   "creator": "Daderot",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Hair_salon_-_Arlington,_MA.jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "tiem-toc-goi-dau": {
+   "file": "/assets/kham-pha/tiem-toc-goi-dau.webp",
+   "title": "20240907 152202 September 2024 in Białystok.jpg",
+   "creator": "Rakoon",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:20240907_152202_September_2024_in_Bia%C5%82ystok.jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "to-pho-bun": {
+   "file": "/assets/kham-pha/to-pho-bun.webp",
+   "title": "3 mushroom curry noodle soup with phở - Pho 2025-11-12.jpg",
+   "creator": "Andy Li",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:3_mushroom_curry_noodle_soup_with_ph%E1%BB%9F_-_Pho_2025-11-12.jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "ban-an-ban-cong": {
+   "file": "/assets/kham-pha/ban-an-ban-cong.webp",
+   "title": "Lunch table on a balcony, Mainz.jpg",
+   "creator": "Gerda Arendt",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Lunch_table_on_a_balcony,_Mainz.jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "quan-an-noi-that": {
+   "file": "/assets/kham-pha/quan-an-noi-that.webp",
+   "title": "SZ 福田 Futian 深圳書城中心城 Shenzhen Book City shopping mall restaurant table setting December 2023 R12S 11.jpg",
+   "creator": "Yuenwingtsui O Chee",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:SZ_%E7%A6%8F%E7%94%B0_Futian_%E6%B7%B1%E5%9C%B3%E6%9B%B8%E5%9F%8E%E4%B8%AD%E5%BF%83%E5%9F%8E_Shenzhen_Book_City_shopping_mall_restaurant_table_setting_December_2023_R12S_11.jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "phong-khach-san-am": {
+   "file": "/assets/kham-pha/phong-khach-san-am.webp",
+   "title": "Hotel Gillow Room.jpg",
+   "creator": "RobertoGlezV",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Hotel_Gillow_Room.jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "phong-khach-san-xanh": {
+   "file": "/assets/kham-pha/phong-khach-san-xanh.webp",
+   "title": "Interior of a room of The Market House, Reading 2025-05-03.jpg",
+   "creator": "Andy Li",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Interior_of_a_room_of_The_Market_House,_Reading_2025-05-03.jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "dien-thoai-may-tinh": {
+   "file": "/assets/kham-pha/dien-thoai-may-tinh.webp",
+   "title": "Man with smartphone and laptop (Unsplash).jpg",
+   "creator": "Alejandro Escamilla alejandroescamilla",
+   "creator_url": null,
+   "source": "wikimedia-commons",
+   "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Man_with_smartphone_and_laptop_(Unsplash).jpg",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
  }
 }
