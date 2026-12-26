@@ -22,3 +22,10 @@ export function ThreadsIcon(props) {
     </svg>
   );
 }
+export function TikTokIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M16.2 3h-3.1v12.3a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12V9.65a5.8 5.8 0 1 0 4.92 5.73V9.1a7.3 7.3 0 0 0 4.3 1.38V7.4a4.3 4.3 0 0 1-4.3-4.4z" />
+    </svg>
+  );
+}

@@ -1,7 +1,7 @@
 import { siteConfig } from '@/lib/siteConfig';
-import { FacebookIcon, InstagramIcon, ThreadsIcon } from './SocialIcons';
+import { FacebookIcon, InstagramIcon, ThreadsIcon, TikTokIcon } from './SocialIcons';
 
-const ICONS = { facebook: FacebookIcon, instagram: InstagramIcon, threads: ThreadsIcon };
+const ICONS = { facebook: FacebookIcon, instagram: InstagramIcon, threads: ThreadsIcon, tiktok: TikTokIcon };
 
 // Link mạng xã hội, dùng chung. variant="round": nút tròn có logo (footer). variant="card":
 // thẻ logo + tên + tài khoản (trang Khám phá). Mở tab mới, không nofollow (tài khoản của mình).
