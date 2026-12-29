@@ -1,7 +1,6 @@
 // Nội dung trang chi tiết 1 mẫu cụ thể (điền từ Airtable).
 // Bố cục 2 cột: ảnh + video bên trái, tên/mô tả/giá dính (sticky) bên phải khi cuộn.
 
-import { Fragment } from 'react';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
@@ -10,35 +9,45 @@ import VariantGallery from '@/components/VariantGallery';
 // mang 'use client', còn trang này vẫn dựng sẵn lúc build.
 import AddToCartButton from '@/components/AddToCartButton';
 import { siteConfig } from '@/lib/siteConfig';
+import { Truck, Nfc, RefreshCw } from 'lucide-react';
 import { toPlainText } from '@/lib/airtable';
 import { parsePrice } from '@/lib/cartPricing.mjs';
 import { localBusinessSchema, breadcrumbSchema, ORG_ID, availabilityOf } from '@/lib/schema';
 
-// Mô tả trong Airtable có thể chứa <br> (gõ tay để xuống dòng) hoặc xuống dòng thật (Enter
-// trong ô Long text) — render thẳng chuỗi thì React tự escape "<br>" thành chữ trần, còn
-// xuống dòng thật thì bị HTML gộp thành khoảng trắng theo mặc định. Chuẩn hoá cả 2 kiểu về
-// cùng 1 danh sách dòng rồi tự vẽ <br/> thật — không dùng dangerouslySetInnerHTML nên không
-// có rủi ro XSS dù dữ liệu đến từ Airtable (không lọc được ai gõ gì vào đó).
-function renderMultiline(text) {
-  const lines = text
-    .replace(/<br\s*\/?>/gi, '\n')
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
-
-  return lines.map((line, i) => (
-    <Fragment key={i}>
-      {line}
-      {i < lines.length - 1 && <br />}
-    </Fragment>
-  ));
+// Mô tả trong Airtable là chữ tự do: đoạn giới thiệu rồi các dòng "- Nhãn: giá trị", ngăn bằng
+// <br> hoặc xuống dòng thật. Tách thành đoạn văn, bảng thông số (dòng có "Nhãn:") và danh sách
+// gạch đầu dòng. Chỉ dựng phần tử React, không dangerouslySetInnerHTML: dữ liệu từ Airtable.
+function parseDescription(text) {
+  const intro = [];
+  const specs = [];
+  const points = [];
+  for (const raw of text.replace(/<br\s*\/?>/gi, '\n').split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (!/^[-•]\s*/.test(line)) {
+      intro.push(line);
+      continue;
+    }
+    const item = line.replace(/^[-•]\s*/, '');
+    const spec = item.match(/^([^:]{2,24}):\s*(.+)$/);
+    if (spec) specs.push([spec[1].trim(), spec[2].trim()]);
+    else points.push(item);
+  }
+  return { intro, specs, points };
 }
+
+const PERKS = [
+  { Icon: Truck, text: 'Freeship Hà Nội' },
+  { Icon: Nfc, text: 'Chạm NFC hoặc quét QR' },
+  { Icon: RefreshCw, text: 'Đổi link bất cứ lúc nào' },
+];
 
 export default function VariantDetail({ variant, product, FallbackArt }) {
   // Dùng parsePrice thay vì bóc mọi chữ số: ô Price trên Airtable cho gõ text tự do, và
   // "Liên hệ 0388102842" mà bóc số sẽ khai vào JSON-LD một mức giá 388.102.842đ — Google đọc
   // được, khách thì không, nên kiểu sai này không ai phát hiện ra.
   const priceNumber = parsePrice(variant.price) ?? '';
+  const { intro, specs, points } = parseDescription(variant.description || '');
 
   return (
     <>
@@ -48,38 +57,57 @@ export default function VariantDetail({ variant, product, FallbackArt }) {
             <Link href={product.href} className="variant-back">← {product.title}</Link>
           </Reveal>
 
-          <Reveal as="div" className="variant-detail" id={variant.slug}>
-            <div className="variant-detail-media">
+          {/* Không bọc Reveal: ảnh sản phẩm phải hiện ngay, và cột ảnh dính (sticky) khi cuộn. */}
+          <div className="pdp" id={variant.slug}>
+            <div className="pdp-media">
               <VariantGallery
                 images={variant.images || []}
+                video={variant.video}
                 alt={variant.name}
                 fallback={FallbackArt ? <FallbackArt aria-label={product.artLabel} /> : null}
               />
-
-              {variant.video && (
-                <div className="variant-detail-video">
-                  <video src={variant.video} controls playsInline preload="metadata" />
-                </div>
-              )}
             </div>
 
-            <div className="variant-detail-info">
-              <p className="kicker">{product.title}</p>
-              <h1 className="variant-detail-title">{variant.name}</h1>
-              {variant.price && <p className="variant-detail-price">{variant.price}</p>}
-              {variant.description && <p className="variant-detail-desc">{renderMultiline(variant.description)}</p>}
+            <div className="pdp-info">
+              <p className="pdp-kicker">{product.title}</p>
+              <h1 className="pdp-title">{variant.name}</h1>
+              {variant.price && <p className="pdp-price">{variant.price}</p>}
+
+              <ul className="pdp-perks">
+                {PERKS.map(({ Icon, text }) => (
+                  <li key={text}><Icon size={16} aria-hidden="true" />{text}</li>
+                ))}
+              </ul>
 
               <AddToCartButton variant={variant} />
 
-              <div className="product-ctas">
-                <Link className="btn btn-ghost" href={product.href}>Xem các mẫu khác</Link>
-                <Link className="btn btn-ghost" href="/lien-he">Gọi đặt trực tiếp</Link>
-              </div>
+              <p className="pdp-links">
+                <Link href={product.href}>Xem các mẫu khác</Link>
+                <Link href="/lien-he">Gọi đặt trực tiếp</Link>
+              </p>
+
+              {(intro.length > 0 || specs.length > 0 || points.length > 0) && (
+                <div className="pdp-about">
+                  <h2>Mô tả sản phẩm</h2>
+                  {intro.map((line) => <p key={line}>{line}</p>)}
+                  {specs.length > 0 && (
+                    <dl className="pdp-specs">
+                      {specs.map(([label, value]) => (
+                        <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                      ))}
+                    </dl>
+                  )}
+                  {points.length > 0 && (
+                    <ul className="pdp-points">
+                      {points.map((line) => <li key={line}>{line}</li>)}
+                    </ul>
+                  )}
+                </div>
+              )}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
-
 
       <JsonLd
         data={{

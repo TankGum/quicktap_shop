@@ -49,4 +49,4 @@ Giờ mở cửa sai, số điện thoại cũ, ảnh mờ là những thứ d�
 
 ## Bắt đầu từ đâu?
 
-Nếu chỉ làm được một việc trong tuần này: **lấy link đánh giá và đặt nó ngay trước mặt khách**. Với QuickTapReview, bạn bắt đầu với chi phí rất nhẹ theo hình thức [trả theo tháng](/#cach-mua) — không cần bỏ ra một khoản lớn ngay từ đầu, và đổi link đánh giá bất cứ lúc nào.
+Nếu chỉ làm được một việc trong tuần này: **lấy link đánh giá và đặt nó ngay trước mặt khách**. Với QuickTapReview, bạn [mua một lần](/#san-pham), dùng mãi — không phí hằng tháng, và đổi link đánh giá bất cứ lúc nào.

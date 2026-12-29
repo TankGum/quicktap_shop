@@ -23,7 +23,6 @@ export default function ProductVariants({ variants, title = 'Các mẫu có sẵ
               ) : (
                 <span className="variant-media-empty" aria-hidden="true" />
               )}
-              {v.video && <span className="variant-video-badge">▶ Có video</span>}
             </div>
           );
           const info = (

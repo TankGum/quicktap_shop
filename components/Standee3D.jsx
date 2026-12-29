@@ -128,7 +128,9 @@ const AUTO_SPEED = 0.2;  // độ mỗi frame khi tự xoay
 // `faceOverlay` (tuỳ chọn) — phần tử đặt CHỒNG lên ảnh mặt in (mặt trước, và mặt sau với
 // standee), toạ độ theo % của mặt in. Công cụ Thiết kế riêng dùng nó cho logo: kéo logo chỉ
 // đổi vị trí lớp này, ảnh mặt in giữ nguyên — không phải dựng/nén lại ảnh mỗi khung hình.
-export default function Standee3D({ models, editor = null, faceOverlay = null }) {
+export default function Standee3D({ models, editor = null, faceOverlay = null, still = null, depth = DEPTH }) {
+  // Đế ngắn hơn (prop `depth`, mm) thì hai tấm khép lại, dáng thon hơn. Chỉ để minh hoạ.
+  const fold = Math.asin(depth / (2 * PH));
   const stageRef = useRef(null);
   const standRef = useRef(null);
 
@@ -139,7 +141,7 @@ export default function Standee3D({ models, editor = null, faceOverlay = null })
 
   // Đổi mỗi frame nên giữ trong ref: để vào state là ép React render lại 60 lần/giây
   // cho một hiệu ứng thuần hình ảnh.
-  const view = useRef({ rx: VIEWS.idle[0], ry: VIEWS.idle[1], vx: 0, vy: 0, fit: 1 });
+  const view = useRef({ rx: (still || VIEWS.idle)[0], ry: (still || VIEWS.idle)[1], vx: 0, vy: 0, fit: 1 });
   const dragRef = useRef({ on: false, id: null, x: 0, y: 0 });
   const autoRef = useRef(true);
   const tweenRef = useRef(null);
@@ -203,7 +205,7 @@ export default function Standee3D({ models, editor = null, faceOverlay = null })
 
     // ----- vòng lặp: chỉ chạy khi khối đang nằm trong khung nhìn -----
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) autoRef.current = false;
+    if (reduce || still) autoRef.current = false;
 
     let raf = 0;
     let last = performance.now();
@@ -414,9 +416,9 @@ export default function Standee3D({ models, editor = null, faceOverlay = null })
               '--front': `url(${model.front})`,
               '--back': `url(${model.back})`,
               '--base': `url(${model.base})`,
-              '--fold': `${((FOLD * 180) / Math.PI).toFixed(3)}deg`,
-              '--sin': Math.sin(FOLD).toFixed(5),
-              '--cos': Math.cos(FOLD).toFixed(5),
+              '--fold': `${((fold * 180) / Math.PI).toFixed(3)}deg`,
+              '--sin': Math.sin(fold).toFixed(5),
+              '--cos': Math.cos(fold).toFixed(5),
             }}
           >
             {isCard ? (

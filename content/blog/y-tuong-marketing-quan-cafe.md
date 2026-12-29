@@ -53,4 +53,4 @@ Thay vì có mặt ở mọi mạng xã hội rồi bỏ dở, chọn **một k�
 
 ## Bắt đầu từ đâu?
 
-Nếu chỉ chọn hai việc: **hồ sơ Google chỉn chu** và **đánh giá thật đều đặn**. Hai thứ này làm việc cho quán 24/7, kể cả lúc quán đóng cửa. QuickTapReview giúp phần đánh giá với chi phí nhẹ theo hình thức [trả theo tháng](/#cach-mua).
+Nếu chỉ chọn hai việc: **hồ sơ Google chỉn chu** và **đánh giá thật đều đặn**. Hai thứ này làm việc cho quán 24/7, kể cả lúc quán đóng cửa. QuickTapReview giúp phần đánh giá với chi phí nhẹ: [mua một lần](/#san-pham), dùng mãi.

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
 import InstagramFeed from '@/components/InstagramFeed';
 import { stories } from '@/data/kham-pha';
@@ -54,11 +55,11 @@ export default function KhamPhaPage() {
         <div className="container">
           <Reveal as="header" className="section-head">
             <p className="kicker">Khám phá</p>
-            <h1>Câu chuyện từ những quán <em className="marker marker-yellow">đang dùng QuickTap</em></h1>
+            <h1>Câu chuyện từ những quán <em className="marker">đang dùng QuickTap</em></h1>
             <p className="section-sub">
-              Ảnh chụp thật tại quầy, những chiếc thẻ mang màu riêng của từng quán, và cách các
-              sản phẩm cùng nhà QuickTap cùng làm việc.
+              Ảnh chụp thật tại quầy của các quán.
             </p>
+            <TitleArt name="title-kham-pha" />
           </Reveal>
 
           <ul className="kp-cards">
@@ -71,7 +72,6 @@ export default function KhamPhaPage() {
                   <span className="kp-card-body">
                     <span className="kicker">{s.kicker}</span>
                     <strong>{s.title}</strong>
-                    <span className="kp-card-lead">{s.lead}</span>
                     <span className="kp-card-more">Đọc tiếp →</span>
                   </span>
                 </Link>

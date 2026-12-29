@@ -32,7 +32,6 @@ export const metadata = {
 const HOME_SECTIONS = [
   { href: '/#san-pham', label: 'Sản phẩm' },
   { href: '/#cach-hoat-dong', label: 'Cách hoạt động' },
-  { href: '/#dung-that', label: 'Ảnh dùng thật' },
   { href: '/#loi-ich', label: 'Lợi ích' },
   { href: '/#faq', label: 'Câu hỏi thường gặp' },
 ];

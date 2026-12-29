@@ -1,10 +1,10 @@
 import Link from 'next/link';
+import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import ProductVariants from '@/components/ProductVariants';
 import { getProduct } from '@/data/products';
 import { getVariantsByProduct } from '@/lib/airtable';
-import { TapIcon, RedirectIcon, StarBigIcon } from '@/components/icons';
 import { localBusinessSchema, faqSchema, breadcrumbSchema, itemListSchema } from '@/lib/schema';
 
 // "Bảng NFC 10x10cm" là cách MÌNH gọi sản phẩm, không phải cách khách gõ vào Google — không ai
@@ -53,8 +53,9 @@ export default async function NfcPlatePage() {
           <Reveal as="p" className="kicker">Sản phẩm · Kiểu 1</Reveal>
           <Reveal as="h1">Bảng NFC 10x10cm</Reveal>
           <Reveal as="p" className="page-hero-sub">
-            Bảng vuông 10x10cm, có cả chip NFC lẫn mã QR, dán ở đâu khách cũng thấy. Chạm điện thoại hoặc quét mã là mở thẳng form đánh giá.
+            Dán lên tường hay quầy, khách chạm hoặc quét là đánh giá.
           </Reveal>
+          <TitleArt name="title-bang-nfc" eager />
         </div>
       </section>
 
@@ -73,35 +74,6 @@ export default async function NfcPlatePage() {
           </Reveal>
         </div>
       </section>
-
-      <section className="section section-alt">
-        <div className="container">
-          <Reveal as="header" className="section-head">
-            <p className="kicker">Cách hoạt động</p>
-            <h2>Cũng một trải nghiệm: chạm hoặc quét <em className="marker">là xong</em></h2>
-            <p className="section-sub">Khách không cần biết NFC là gì. Chỉ cần chạm hoặc quét.</p>
-          </Reveal>
-
-          <ol className="steps">
-            <Reveal as="li" className="card step" delay={0}>
-              <span className="step-art" aria-hidden="true"><TapIcon /></span>
-              <h3>Khách chạm hoặc quét bảng</h3>
-              <p>Đưa điện thoại lại gần bảng NFC dán trên tường hay quầy, hoặc mở camera quét mã QR trên bảng. Không cần mở app nào trước.</p>
-            </Reveal>
-            <Reveal as="li" className="card step" delay={60}>
-              <span className="step-art" aria-hidden="true"><RedirectIcon /></span>
-              <h3>Mở thẳng trang đánh giá</h3>
-              <p>Điện thoại tự nhảy tới đúng trang viết review của quán bạn — Google Maps, Booking.com, TripAdvisor.</p>
-            </Reveal>
-            <Reveal as="li" className="card step" delay={120}>
-              <span className="step-art" aria-hidden="true"><StarBigIcon /></span>
-              <h3>Chấm sao &amp; gửi</h3>
-              <p>Khách chọn 5 sao, gõ vài chữ rồi gửi — chưa tới một phút.</p>
-            </Reveal>
-          </ol>
-        </div>
-      </section>
-
 
       <JsonLd
         data={{

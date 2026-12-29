@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { siteConfig } from '@/lib/siteConfig';
-import { NfcWaveIcon, PhoneIcon } from './icons';
+import { PhoneIcon } from './icons';
 import { products } from '@/data/products';
 import SocialLinks from './SocialLinks';
 
@@ -40,13 +40,7 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand-block">
             <Link className="brand" href="/" aria-label={`${siteConfig.brandName} — về trang chủ`}>
-              <span className="brand-mark" aria-hidden="true">
-                <NfcWaveIcon />
-              </span>
-              <span className="brand-name">
-                {siteConfig.brandFirst}
-                <span>{siteConfig.brandLast}</span>
-              </span>
+              <img className="brand-logo" src="/assets/img/logo.png" alt="" width="1100" height="629" />
             </Link>
             <p className="footer-desc">
               Bảng NFC &amp; standee QR giúp quán tăng đánh giá 5 sao chỉ với 1 chạm.
@@ -54,14 +48,14 @@ export default function Footer() {
             <SocialLinks variant="round" />
           </div>
 
-          <div className="footer-col">
+          <div className="footer-col footer-col-split">
             <p className="footer-col-title">Sản phẩm</p>
             {products.map((p) => (
               <Link key={p.href} href={p.href}>{p.title}</Link>
             ))}
           </div>
 
-          <div className="footer-col">
+          <div className="footer-col footer-col-split">
             <p className="footer-col-title">Điều hướng</p>
             {NAV_COLUMN.map((l) => (
               <Link key={l.href} href={l.href}>{l.label}</Link>
@@ -73,13 +67,14 @@ export default function Footer() {
             <p className="footer-col-title">Cùng nhà QuickTap</p>
             {siteConfig.sisterSites.map((s) => (
               <a key={s.url} href={s.url} target="_blank" rel="noopener" title={s.desc}>
+                <img src={s.img} alt="" width="56" height="56" loading="lazy" />
                 {s.name}
                 <span className="footer-col-note">{s.desc}</span>
               </a>
             ))}
           </div>
 
-          <div className="footer-col">
+          <div className="footer-col footer-col-contact">
             <p className="footer-col-title">Liên hệ</p>
             <a href={siteConfig.phoneHref} className="footer-col-phone">
               <PhoneIcon className="i" />
@@ -98,18 +93,6 @@ export default function Footer() {
             ))}
           </nav>
         </div>
-      </div>
-
-      {/* Chữ thương hiệu khổng lồ — vừa là hoạ tiết vừa là link về trang chủ. Bọc riêng 1
-          .container (giống cách .hero có 2 .container cạnh nhau) để mép trái thẳng hàng với
-          logo phía trên, không bị cuốn vào lưới cột của .footer-top. */}
-      <div className="container">
-        <Link className="footer-wordmark" href="/" aria-label={`${siteConfig.brandName} — về trang chủ`}>
-          <span aria-hidden="true">
-            {siteConfig.brandFirst}
-            <span>{siteConfig.brandLast}</span>
-          </span>
-        </Link>
       </div>
     </footer>
   );

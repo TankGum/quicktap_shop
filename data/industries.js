@@ -1,6 +1,6 @@
 // Các loại hình phù hợp, cho mục "Phù hợp với" ở trang chủ (và danh sách ngành trong kb.json
-// cho chatbot). Mỗi `id` có một cảnh minh hoạ SVG tương ứng trong components/IndustryArt.jsx —
-// thêm ngành mới thì vẽ thêm cảnh ở đó, thiếu cảnh thì ô hiện trống phần hình.
+// cho chatbot). Mỗi `id` có một tranh tương ứng ở public/assets/img/nganh-<id>.webp —
+// thêm ngành mới thì thêm tranh cùng tên, thiếu tranh thì ô hiện ảnh lỗi.
 
 export const industries = [
   {
