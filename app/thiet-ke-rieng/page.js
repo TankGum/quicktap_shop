@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import DesignStudio from '@/components/DesignStudio';
 import CustomDesignsGallery from '@/components/CustomDesignsGallery';
+import TitleArt from '@/components/TitleArt';
 import { getCustomDesigns } from '@/lib/airtable';
 import { siteConfig } from '@/lib/siteConfig';
 import { PhoneIcon } from '@/components/icons';
@@ -34,6 +35,7 @@ export default async function CustomDesignPage() {
               Chọn mẫu, tải logo lên rồi kéo chỉnh cho vừa ý — bạn thấy ngay logo của mình nằm
               trên sản phẩm thật. Giá vẫn như mẫu có sẵn, thiết kế riêng không tính thêm.
             </p>
+            <TitleArt name="thiet-ke" eager />
           </Reveal>
 
           {/* Công cụ nằm ngoài <Reveal>: nó là phần việc chính của trang, không nên chờ hiệu
