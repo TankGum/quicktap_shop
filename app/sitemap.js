@@ -1,12 +1,13 @@
 import { siteConfig } from '@/lib/siteConfig';
 import { getVariantsByProduct } from '@/lib/airtable';
 import { getAllPosts } from '@/lib/blog';
+import { stories } from '@/data/kham-pha';
 
 export const dynamic = 'force-static';
 
 export default async function sitemap() {
   const staticRoutes = [
-    '', '/san-pham/bang-nfc', '/san-pham/standee', '/thiet-ke-rieng', '/lien-he', '/blog',
+    '', '/san-pham/bang-nfc', '/san-pham/standee', '/thiet-ke-rieng', '/lien-he', '/blog', '/kham-pha',
     // Trang pháp lý + bản đồ trang web: ưu tiên thấp hơn (đặt ở nhóm dưới) nhưng vẫn phải có
     // mặt, vì Google coi sự tồn tại của chúng là một tín hiệu tin cậy của site bán hàng.
     '/chinh-sach-bao-mat', '/dieu-khoan-su-dung', '/phap-ly', '/so-do-trang',
@@ -41,6 +42,7 @@ export default async function sitemap() {
       // vào được Google Images — cùng một tấm ảnh đã hiển thị trên trang, không thêm tài sản mới.
       ...(v.images?.length ? { images: v.images } : {}),
     })),
+    ...stories.map((st) => ({ url: `${siteConfig.siteUrl}/kham-pha/${st.slug}`, lastModified: new Date(st.date), changeFrequency: 'monthly', priority: 0.7 })),
     // Bài blog: lastModified lấy ngày `updated` của bài (không phải giờ build) — Google dùng
     // nó để biết bài nào thật sự vừa sửa, đổi theo mỗi lần build là tín hiệu nhiễu.
     ...getAllPosts().map((p) => ({

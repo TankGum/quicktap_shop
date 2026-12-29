@@ -18,6 +18,7 @@ export const products = [
     artLabel: 'Minh hoạ bảng NFC',
     // Câu ngắn dùng cho thẻ sản phẩm ngoài trang chủ (bản đầy đủ là `body` bên dưới).
     tagline: 'Bảng vuông 10x10 cm, dán lên tường, quầy hay mặt bàn.',
+    short: 'Dán tường, quầy hay mặt bàn. Chạm hoặc quét là xong.',
     body: 'Bảng phẳng 10x10 cm, tích hợp cả chip NFC và mã QR ngay trên mặt bảng. Mặt sau có keo dán chắc — dán lên tường, quầy thu ngân, mặt bàn hay menu — khách chạm hoặc quét là xong.',
     ticks: [
       'Kích thước 10x10 cm, có cả chip NFC lẫn mã QR in sẵn',
@@ -36,6 +37,7 @@ export const products = [
     title: 'Standee để bàn A6',
     artLabel: 'Minh hoạ standee để bàn',
     tagline: 'Đặt trên quầy thu ngân hay từng bàn, khách thấy ngay khi ngồi xuống.',
+    short: 'Đặt trên quầy hay từng bàn, khách thấy ngay.',
     body: 'Đứng vững trên quầy thu ngân hoặc từng bàn, khách nhìn thấy ngay khi ngồi xuống. Có cả mã QR để quét lẫn vùng NFC để chạm.',
     ticks: [
       'Chân đế chắc, không đổ khi va nhẹ',

@@ -15,6 +15,7 @@ import { CloseIcon, ArrowRightIcon } from './icons';
 
 export default function Lightbox({ items, index, onClose, onPrev, onNext, returnFocusRef }) {
   const dialogRef = useRef(null);
+  const touchX = useRef(null);
   const isOpen = index !== null && index !== undefined;
   const count = items.length;
 
@@ -84,7 +85,17 @@ export default function Lightbox({ items, index, onClose, onPrev, onNext, return
   // chắc chắn tồn tại, không cần thêm state "mounted" để né lỗi "document is not defined" lúc
   // build tĩnh phía server.
   return createPortal(
-    <div className="lightbox-backdrop" onClick={onClose}>
+    <div
+      className="lightbox-backdrop"
+      onClick={onClose}
+      onTouchStart={(e) => { touchX.current = e.touches.length === 1 ? e.touches[0].clientX : null; }}
+      onTouchEnd={(e) => {
+        if (touchX.current === null || count < 2) return;
+        const dx = e.changedTouches[0].clientX - touchX.current;
+        touchX.current = null;
+        if (Math.abs(dx) > 50) (dx < 0 ? onNext : onPrev)();
+      }}
+    >
       <div
         className="lightbox"
         role="dialog"

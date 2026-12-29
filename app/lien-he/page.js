@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import FaqAccordion from '@/components/FaqAccordion';
@@ -49,9 +50,9 @@ export default function ContactPage() {
           <Reveal as="p" className="kicker">Liên hệ</Reveal>
           <Reveal as="h1">Chỉ cần <em className="marker">tên và địa chỉ</em> quán của bạn</Reveal>
           <Reveal as="p" className="page-hero-sub">
-            Gọi cho chúng tôi — tư vấn chọn bảng hay standee và giao tận nơi.
-            Bạn chỉ việc đặt lên quầy. Đặt từ 2 cái được giá tốt hơn.
+            Gọi là được tư vấn và giao tận nơi.
           </Reveal>
+          <TitleArt name="lien-he" eager />
         </div>
       </section>
 
@@ -90,15 +91,15 @@ export default function ContactPage() {
             <Reveal as="ol" className="contact-steps" delay={80}>
               <li>
                 <h3>Cho chúng tôi tên &amp; địa chỉ quán</h3>
-                <p>Chỉ vậy thôi — chúng tôi tự tìm trang đánh giá của quán bạn.</p>
+                <p>Trang đánh giá để chúng tôi tìm.</p>
               </li>
               <li>
                 <h3>Duyệt mẫu thiết kế</h3>
-                <p>Chúng tôi lên mẫu theo logo &amp; màu thương hiệu, bạn xem rồi duyệt.</p>
+                <p>Theo logo và màu của quán.</p>
               </li>
               <li>
                 <h3>Nhận hàng, đặt lên quầy</h3>
-                <p>Giao tận nơi toàn quốc, miễn phí tại Hà Nội. Cài sẵn rồi, không phải thiết lập gì thêm.</p>
+                <p>Đã cài sẵn, dùng được ngay.</p>
               </li>
             </Reveal>
           </div>

@@ -1,6 +1,6 @@
 ---
 title: Bảng NFC dán quầy hay standee để bàn — quán nên chọn loại nào?
-description: So sánh bảng NFC 10x10 dán tường/quầy và standee QR/NFC để bàn A6 — vị trí đặt, loại quán phù hợp, số lượng nên đặt — và vì sao nhiều quán chọn trả theo tháng thay vì mua đứt.
+description: So sánh bảng NFC 10x10 dán tường/quầy và standee QR/NFC để bàn A6 — vị trí đặt, loại quán phù hợp, số lượng nên đặt.
 date: 2026-12-02
 cover: https://res.cloudinary.com/dafrqitiv/image/upload/v1786335966/quicktap-products/attaugKcyTfWoAJM6.png
 coverAlt: Bảng NFC 10x10 dẫn tới trang đánh giá TripAdvisor
@@ -53,14 +53,9 @@ QuickTapReview có hai kiểu: **bảng 10x10 cm dán tường, quầy** và **s
 
 Không cần phủ kín mọi bàn ngay từ đầu. Bắt đầu với vài vị trí khách dừng lâu nhất, theo dõi số đánh giá tăng thêm, rồi bổ sung dần.
 
-## Mua đứt hay trả theo tháng?
+## Giá mua thế nào?
 
-Mỗi sản phẩm có hai cách mua — xem chi tiết và giá ở mục [Cách mua](/#cach-mua):
-
-- **Trả theo tháng:** trả một khoản nhỏ lúc mua (đã gồm tháng đầu), sau đó đóng phí hằng tháng. Đóng trước 12 hoặc 24 tháng được **tặng thêm tháng**. Hợp với quán muốn đặt nhiều vị trí cùng lúc mà không phải bỏ ra một khoản lớn ngay từ đầu.
-- **Mua đứt:** trả một lần, dùng mãi, không phí duy trì.
-
-Với quán mới mở hoặc muốn thử ở nhiều vị trí, trả theo tháng giúp bắt đầu với chi phí thấp nhất — thẻ nào hiệu quả thì giữ, vị trí nào ít người chạm thì chuyển chỗ.
+Mua một lần, dùng mãi, không có phí duy trì. Giá từng mẫu ghi ở trang [bảng NFC](/san-pham/bang-nfc) và [standee QR](/san-pham/standee).
 
 ## Muốn in logo, màu riêng của quán?
 

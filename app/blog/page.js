@@ -1,4 +1,5 @@
 import BlogCard from '@/components/BlogCard';
+import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { siteConfig } from '@/lib/siteConfig';
@@ -34,8 +35,9 @@ export default function BlogIndex() {
           <Reveal as="p" className="kicker">Blog</Reveal>
           <Reveal as="h1">Kinh nghiệm tăng đánh giá cho quán</Reveal>
           <Reveal as="p" className="page-hero-sub">
-            Hướng dẫn ngắn, làm được ngay: từ lấy link đánh giá Google Maps tới trả lời review xấu.
+            Hướng dẫn ngắn, làm được ngay.
           </Reveal>
+          <TitleArt name="title-blog" eager />
         </div>
       </section>
 

@@ -1,10 +1,10 @@
 import Link from 'next/link';
+import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import ProductVariants from '@/components/ProductVariants';
 import { getProduct } from '@/data/products';
 import { getVariantsByProduct } from '@/lib/airtable';
-import { TapIcon, RedirectIcon, StarBigIcon } from '@/components/icons';
 import { localBusinessSchema, faqSchema, breadcrumbSchema, itemListSchema } from '@/lib/schema';
 
 // "A6" là khổ giấy, không phải từ khoá — khách tìm "standee QR review Google Maps" hoặc
@@ -52,9 +52,9 @@ export default async function StandeePage() {
           <Reveal as="p" className="kicker">Sản phẩm · Kiểu 2</Reveal>
           <Reveal as="h1">Standee để bàn A6</Reveal>
           <Reveal as="p" className="page-hero-sub">
-            Đặt trên quầy thu ngân hay từng bàn. Khách quét mã QR hoặc chạm NFC — đều mở thẳng
-            trang đánh giá của quán.
+            Đặt trên quầy hay từng bàn, khách chạm hoặc quét là đánh giá.
           </Reveal>
+          <TitleArt name="title-standee" eager />
         </div>
       </section>
 
@@ -73,35 +73,6 @@ export default async function StandeePage() {
           </Reveal>
         </div>
       </section>
-
-      <section className="section section-alt">
-        <div className="container">
-          <Reveal as="header" className="section-head">
-            <p className="kicker">Cách hoạt động</p>
-            <h2>Cũng một trải nghiệm: chạm hoặc quét <em className="marker">là xong</em></h2>
-            <p className="section-sub">Khách không cần biết NFC hay QR là gì. Chỉ cần chạm hoặc quét.</p>
-          </Reveal>
-
-          <ol className="steps">
-            <Reveal as="li" className="card step" delay={0}>
-              <span className="step-art" aria-hidden="true"><TapIcon /></span>
-              <h3>Khách chạm hoặc quét</h3>
-              <p>Đưa điện thoại lại gần vùng NFC, hoặc mở camera quét mã QR trên standee.</p>
-            </Reveal>
-            <Reveal as="li" className="card step" delay={60}>
-              <span className="step-art" aria-hidden="true"><RedirectIcon /></span>
-              <h3>Mở thẳng trang đánh giá</h3>
-              <p>Điện thoại tự nhảy tới đúng trang viết review của quán bạn — Google Maps, Booking.com, TripAdvisor.</p>
-            </Reveal>
-            <Reveal as="li" className="card step" delay={120}>
-              <span className="step-art" aria-hidden="true"><StarBigIcon /></span>
-              <h3>Chấm sao &amp; gửi</h3>
-              <p>Khách chọn 5 sao, gõ vài chữ rồi gửi — chưa tới một phút.</p>
-            </Reveal>
-          </ol>
-        </div>
-      </section>
-
 
       <JsonLd
         data={{

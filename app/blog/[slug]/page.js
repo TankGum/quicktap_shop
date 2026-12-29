@@ -45,13 +45,13 @@ export async function generateMetadata({ params }) {
   };
 }
 
-// Giá trả theo tháng rẻ nhất đang bán — cho khối kêu gọi cuối bài. Lấy từ Airtable như mọi
-// chỗ khác, không gõ tay vào bài viết (bài viết sống lâu hơn giá).
-async function cheapestMonthly() {
-  const all = Object.values(await getVariantsByProduct()).flat();
-  return all
-    .filter((v) => parsePrice(v.upfrontPrice) !== null && parsePrice(v.monthlyFee) !== null)
-    .sort((a, b) => parsePrice(a.upfrontPrice) - parsePrice(b.upfrontPrice))[0] || null;
+// Giá rẻ nhất đang bán — cho khối kêu gọi cuối bài. Lấy từ Airtable như mọi chỗ khác, không gõ
+// tay vào bài viết (bài viết sống lâu hơn giá).
+async function cheapestPrice() {
+  return Object.values(await getVariantsByProduct()).flat()
+    .map((v) => v.price)
+    .filter((v) => parsePrice(v) !== null)
+    .sort((a, b) => parsePrice(a) - parsePrice(b))[0] || null;
 }
 
 export default async function BlogPost({ params }) {
@@ -60,7 +60,7 @@ export default async function BlogPost({ params }) {
   if (!post) notFound();
 
   const others = getAllPosts().filter((p) => p.slug !== slug).slice(0, 3);
-  const monthly = await cheapestMonthly();
+  const priceFrom = await cheapestPrice();
 
   return (
     <>
@@ -106,9 +106,7 @@ export default async function BlogPost({ params }) {
               <p>
                 Bảng NFC và standee QR của {siteConfig.brandName} mở thẳng trang viết đánh giá
                 Google Maps của quán — khách không phải tìm tên quán, không phải cài app.
-                {monthly && (
-                  <> Chỉ từ <b>{monthly.upfrontPrice}</b> lúc mua + {monthly.monthlyFee}/tháng.</>
-                )}
+                {priceFrom && <> Chỉ từ <b>{priceFrom}</b>, mua một lần dùng mãi.</>}
               </p>
               <div className="blog-cta-actions">
                 <Link className="btn btn-primary" href={PRODUCTS_HREF}>Xem sản phẩm</Link>

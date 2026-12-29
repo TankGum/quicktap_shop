@@ -9,7 +9,7 @@ import { siteConfig } from '@/lib/siteConfig';
 import { products } from '@/data/products';
 import ProgressiveImg from './ProgressiveImg';
 import { Menu, X } from 'lucide-react';
-import { NfcWaveIcon, ChevronDownIcon } from './icons';
+import { ChevronDownIcon } from './icons';
 
 // Lấy tên trực tiếp từ data/products.js (nguồn duy nhất của tên sản phẩm) thay vì hardcode
 // lại ở đây — trước đây header tự chép tay 'Bảng NFC'/'Standee', sửa tên sản phẩm ở
@@ -24,12 +24,11 @@ const FALLBACK_PRODUCT_LINKS = products.map((p) => ({ href: p.href, label: p.tit
 // trong chính trang con — không có, nên chẳng đi đâu cả. Có "/" thì về trang chủ rồi mới cuộn.
 const SECTION_LINKS = [
   { href: '/#cach-hoat-dong', label: 'Cách hoạt động' },
-  // `hot` = mục được làm nổi trong nav: chữ đậm hơn một nấc + nhãn "New" nhỏ màu nhấn nhô lên
-  // như chỉ số trên (xem .nav-hot/.nav-badge trong globals.css). Để ở dữ liệu chứ không
-  // hardcode trong JSX, để sau này chuyển sang mục khác chỉ cần dời một chữ.
+  // `hot` = mục được làm nổi trong nav bằng chữ đậm hơn một nấc (xem .nav-hot trong globals.css).
   { href: '/thiet-ke-rieng', label: 'Thiết kế riêng', hot: true },
   { href: '/#loi-ich', label: 'Lợi ích' },
   { href: '/#faq', label: 'Câu hỏi' },
+  { href: '/kham-pha', label: 'Khám phá' },
   { href: '/blog', label: 'Blog' },
   // Trang riêng, không phải khối trên trang chủ — sáng lên qua isActive() như "Thiết kế riêng".
   { href: '/lien-he', label: 'Liên hệ' },
@@ -51,6 +50,8 @@ const TRACKED_IDS = [PRODUCTS_HREF, ...SECTION_LINKS.map((l) => l.href)].map(has
 export default function Header({ productLinks }) {
   const PRODUCT_LINKS = productLinks?.length ? productLinks : FALLBACK_PRODUCT_LINKS;
   const [stuck, setStuck] = useState(false);
+  // Ẩn khi cuộn xuống để nhường chỗ cho nội dung, hiện lại ngay khi cuộn lên.
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   // Dropdown "Sản phẩm" trên desktop: mở bằng CLICK, không phải rê chuột (rê chuột làm mũi tên
   // xoay qua lại liên tục mỗi lần con trỏ lướt ngang header).
@@ -119,7 +120,16 @@ export default function Header({ productLinks }) {
   const isNavActive = (href) => isActive(href) || isSectionActive(href);
 
   useEffect(() => {
-    const onScroll = () => setStuck(window.scrollY > 8);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setStuck(y > 8);
+      // Bỏ qua rung lắc vài pixel; gần đầu trang thì luôn hiện.
+      if (y < 80) setHidden(false);
+      else if (Math.abs(y - last) < 6) return;
+      else setHidden(y > last);
+      last = y;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -177,20 +187,15 @@ export default function Header({ productLinks }) {
     // menu chỉ hiện một mẩu và nền mờ không phủ được trang.
     <>
       <header
-        className={`site-header${stuck ? ' is-stuck' : ''}`}
+        className={`site-header${stuck ? ' is-stuck' : ''}${hidden && !menuOpen && !productsOpen ? ' is-hidden' : ''}`}
         id="siteHeader"
       >
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label={`${siteConfig.brandName} — về trang chủ`}>
-          <span className="brand-mark" aria-hidden="true">
-            <NfcWaveIcon />
-          </span>
-          <span className="brand-name">
-            {/* "QuickTap" đậm + "Review" xám nhạt, chữ tĩnh (kiểu "**One**Notch" của tryonenotch).
-                Không hiệu ứng động. */}
-            {siteConfig.brandFirst}
-            <span>{siteConfig.brandLast}</span>
-          </span>
+          {/* Logo gốc xếp dọc, chữ REVIEW nhỏ quá nếu nhét vào header: tách phần QUICK TAP làm
+              biểu trưng, đặt REVIEW bên cạnh bằng chữ thật. */}
+          <img className="brand-mark" src="/assets/img/logo-mark.png" alt="" width="550" height="243" />
+          <span className="brand-sub" aria-hidden="true">Review</span>
         </Link>
 
         <nav className="site-nav" aria-label="Điều hướng chính">
@@ -251,9 +256,6 @@ export default function Header({ productLinks }) {
               aria-current={isNavActive(l.href) ? 'page' : undefined}
             >
               {l.label}
-              {/* KHÔNG aria-hidden: trình đọc màn hình đọc "Thiết kế riêng, Mới" là đúng ý,
-                  giấu đi thì người dùng bàn phím mất luôn thông tin mà mắt thường thấy. */}
-              {l.hot && <span className="nav-badge">New</span>}
             </Link>
           ))}
         </nav>
@@ -377,7 +379,6 @@ export default function Header({ productLinks }) {
                 onClick={() => setMenuOpen(false)}
               >
                 {l.label}
-                {l.hot && <span className="nav-badge">New</span>}
               </Link>
             </li>
           ))}

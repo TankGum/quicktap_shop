@@ -22,7 +22,6 @@ export default function BlogCard({ post, as: Heading = 'h2', showDate = true }) 
           {post.minutes} phút đọc
         </span>
         <Heading className="blog-card-title">{post.title}</Heading>
-        {post.description && <span className="blog-card-desc">{post.description}</span>}
         <span className="blog-card-more">Đọc bài →</span>
       </span>
     </Link>

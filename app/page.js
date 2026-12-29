@@ -1,14 +1,16 @@
 import Link from 'next/link';
+import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
+import HeroVideo from '@/components/HeroVideo';
+import ReviewFlow from '@/components/ReviewFlow';
 import FaqAccordion from '@/components/FaqAccordion';
 import JsonLd from '@/components/JsonLd';
 import ProgressiveImg from '@/components/ProgressiveImg';
-import HeroVideo from '@/components/HeroVideo';
-import IndustryArt from '@/components/IndustryArt';
 import HeroCarousel3D from '@/components/HeroCarousel3D';
 import CustomDesignsGallery from '@/components/CustomDesignsGallery';
 import Standee3D from '@/components/Standee3D';
 import { NfcPlateArt, StandeeArt } from '@/components/illustrations';
+import InstagramFeed from '@/components/InstagramFeed';
 import { siteConfig } from '@/lib/siteConfig';
 import { products } from '@/data/products';
 import { standeeModels } from '@/data/standee3d';
@@ -61,7 +63,7 @@ const highlights = [
 
 // Hai quy trình để khách đặt cạnh nhau mà so ở khối "Cách hoạt động".
 const howtoFlows = [
-  { label: 'Trước đây', count: '5 bước', steps: ['Mở app', 'Tìm tên quán', 'Chọn chi nhánh', 'Cuộn tìm nút', 'Viết'] },
+  { label: 'Trước đây', count: '5 bước', steps: ['Mở app', 'Tìm quán', 'Chọn cơ sở', 'Tìm nút', 'Viết'] },
   { label: 'Với QuickTap', count: '1 chạm', steps: ['Chạm hoặc quét', 'Viết'], accent: true },
 ];
 
@@ -82,36 +84,6 @@ function cheapest(prices) {
     .filter((v) => parsePrice(v) !== null)
     .sort((a, b) => parsePrice(a) - parsePrice(b))[0] || null;
 }
-
-// Mẫu trả theo tháng có "giá trả lúc mua" thấp nhất của một dòng — kèm phí tháng CỦA CHÍNH
-// mẫu đó, để hai con số hiện cạnh nhau luôn thuộc về cùng một mẫu.
-function cheapestMonthly(variants) {
-  return variants
-    .filter((v) => parsePrice(v.upfrontPrice) !== null && parsePrice(v.monthlyFee) !== null)
-    .sort((a, b) => parsePrice(a.upfrontPrice) - parsePrice(b.upfrontPrice))[0] || null;
-}
-
-// Câu hỏi về trả theo tháng — CHỈ chèn vào FAQ khi có ít nhất một mẫu bán theo tháng (xem
-// HomePage). Chưa điền cột Upfront Price trên Airtable mà FAQ đã hứa trả theo tháng thì khách
-// vào trang mẫu sẽ không tìm thấy lựa chọn đó.
-//
-// `feeText`: phí hằng tháng lấy từ dữ liệu Airtable — một mức chung thì ghi số, các mẫu khác
-// mức nhau thì nói "theo từng mẫu" chứ không chọn bừa một con số.
-const { maxPrepayMonths, remindDaysBefore } = siteConfig.monthlyPlan;
-const monthlyFaqs = (feeText) => [
-  {
-    q: 'Mua đứt và trả theo tháng khác nhau thế nào?',
-    a: `Mua đứt: trả một lần, dùng mãi, không có phí duy trì và không bao giờ hết hạn. Trả theo tháng: lúc mua trả một khoản thấp hơn (giá trả lúc mua, đã gồm tháng đầu tiên); từ tháng thứ hai đóng phí hằng tháng ${feeText}, chuyển khoản với nội dung là mã thẻ. Có thể trả trước nhiều tháng một lần, tối đa ${maxPrepayMonths} tháng.`,
-  },
-  {
-    q: 'Hạn đóng phí trả theo tháng tính thế nào?',
-    a: `Tính theo ngày, không theo tháng dương lịch — mua ngày 15/11 thì hạn là 15/12. Đóng sớm thì hạn mới cộng nối tiếp vào hạn cũ, bạn không mất ngày nào. Khoảng ${remindDaysBefore} ngày trước hạn, ${siteConfig.brandName} sẽ nhắn tin nhắc.`,
-  },
-  {
-    q: 'Quá hạn chưa đóng phí thì thẻ có bị khoá không?',
-    a: 'Quá hạn mà chưa đóng thì thẻ có thể bị tạm ngưng: ai chạm hay quét sẽ thấy trang "Thẻ tạm ngưng do chưa thanh toán", kèm số tiền và mã VietQR để chủ quán quét trả ngay. Đóng xong thẻ chạy lại ngay khi bọn mình xác nhận đã nhận tiền, giữ nguyên cửa hàng và link review, không phải cài đặt lại. Đóng lúc thẻ đang ngưng thì hạn mới tính từ ngày đóng — bạn không phải trả cho những ngày bị ngưng.',
-  },
-];
 
 const faqs = [
   {
@@ -146,6 +118,29 @@ const faqs = [
   },
 ];
 
+// Sản phẩm cùng nhà ở QuickTap Hospitality (mô tả theo quicktaphospitality.com, xem 22/12/2026).
+const ecosystem = [
+  {
+    tag: 'QuickTap Hospitality',
+    title: 'Bảng QR/NFC gọi dịch vụ',
+    img: '/assets/eco/bang-goi-dich-vu.webp',
+    imgAlt: 'Bảng tròn QR/NFC gọi dịch vụ của QuickTap Hospitality',
+    contain: true,
+    desc: 'Khách chạm, lễ tân nhận yêu cầu ngay.',
+    cta: 'Xem bảng gọi dịch vụ',
+    href: 'https://quicktaphospitality.com/',
+  },
+  {
+    tag: 'QuickTap Hospitality',
+    title: 'Trợ lý AI Tapi',
+    img: '/assets/eco/tro-ly-tapi.webp',
+    imgAlt: 'Khách ngồi trên giường khách sạn nhắn hỏi Tapi trên điện thoại',
+    desc: 'Trả lời khách bằng ba thứ tiếng.',
+    cta: 'Gặp Tapi',
+    href: 'https://quicktaphospitality.com/',
+  },
+];
+
 export default async function HomePage() {
   // Lấy ảnh thật của từng dòng sản phẩm (ảnh đầu tiên có trong Airtable) để làm ảnh giới
   // thiệu — dùng chung cho cả hero lẫn phần "SẢN PHẨM" bên dưới; chưa có ảnh thì rơi về hình
@@ -157,22 +152,10 @@ export default async function HomePage() {
       ...p,
       image: variants.find((v) => v.image)?.image || null,
       Art: ART_BY_ID[p.id],
-      // Giá thấp nhất của dòng, để hiện "Chỉ ..." ngay ngoài trang chủ — mua đứt và trả theo
-      // tháng (null khi chưa mẫu nào của dòng điền cột Upfront Price trên Airtable).
+      // Giá thấp nhất của dòng, để hiện "Chỉ ..." ngay ngoài trang chủ.
       priceFrom: cheapest(variants.map((v) => v.price)),
-      monthly: cheapestMonthly(variants), // { upfrontPrice, monthlyFee } | null
     };
   });
-  // Có ít nhất một mẫu bán trả theo tháng thì mới hiện khối "Cách mua" và FAQ liên quan.
-  const hasMonthly = showcase.some((p) => p.monthly);
-  const fees = [...new Set(
-    Object.values(variantsByProduct).flat()
-      .filter((v) => parsePrice(v.upfrontPrice) !== null)
-      .map((v) => v.monthlyFee)
-  )];
-  const feeText = fees.length === 1 ? `${fees[0]}/tháng` : 'theo mức ghi ở từng mẫu';
-  const allFaqs = hasMonthly ? [...monthlyFaqs(feeText), ...faqs] : faqs;
-
   // Toàn bộ mẫu thật (có ảnh) cho dải chọn mẫu ở hero — XEN KẼ hai dòng sản phẩm thay vì nối
   // đuôi nhau, để dải không rơi vào cảnh "4 bảng liền một mạch rồi mới tới standee".
   const heroItems = interleave(
@@ -182,10 +165,8 @@ export default async function HomePage() {
   // Ảnh mẫu "Thiết kế riêng" — bảng Airtable riêng, xem lib/airtable.js.
   const customDesigns = await getCustomDesigns();
 
-  // Video — bảng "media trang chủ" riêng trên Airtable. Ô trống thì null. heroVideo (+ bản dọc
-  // heroVideoMobile) là nhân vật chính của Hero; chưa có thì Hero lùi về mô hình 3D.
+  // Video — bảng "media trang chủ" riêng trên Airtable. Ô trống thì null.
   const media = await getSiteMedia();
-  const heroVideo = media.heroVideo;
 
   return (
     <>
@@ -214,51 +195,38 @@ export default async function HomePage() {
               </span>
             </em>
           </Reveal>
-          <Reveal as="p" className="lede">
-            Khách chạm điện thoại hoặc quét mã là mở thẳng form đánh giá.
-          </Reveal>
-
-          {/* Một viên thuốc đen + một link chữ — như nút "Tải cho Mac" của tryonenotch. Cặp nút
-              kim loại trước đây không ăn với hero chữ phẳng mới: hai khối bóng loáng cỡ lớn
-              giành hết sự chú ý của tiêu đề. Nút phụ hạ xuống thành link để không tranh với
-              nút chính. */}
-          <Reveal as="div" className="hero-actions">
-            <Link className="btn btn-lg btn-primary" href="/lien-he">
-              <PhoneIcon className="i" />
-              Liên hệ đặt hàng
-            </Link>
-            <Link className="btn btn-lg btn-text" href="#san-pham">
-              Xem sản phẩm
-              <ArrowRightIcon className="i" />
-            </Link>
-          </Reveal>
-          <Reveal as="ul" className="hero-meta" aria-label="Điểm nổi bật">
-            {highlights.slice(0, 3).map(({ title }) => <li key={title}>{title}</li>)}
-          </Reveal>
         </div>
 
-        {/* Nhân vật chính của hero: video motion graphic (dựng bằng Remotion — mã nguồn ở
-            video/, xem video/README.md). Hai bản: heroVideo ngang 16:9 cho desktop,
-            heroVideoMobile dọc 9:16 cho điện thoại. Mô hình 3D xoay được nằm ở section ngay
-            dưới dải điểm mạnh; Airtable chưa có video thì mô hình 3D quay về đây làm hero.
+        {/* Nhân vật chính của hero: sơ đồ khách → standee → trang đánh giá Google
+            (components/ReviewFlow.jsx). KHÔNG bọc Reveal: phải hiện ngay khi mở trang. */}
+        <div className="container hero-flow">
+          <ReviewFlow />
+        </div>
 
-            KHÔNG bọc Reveal: khối này là thứ khách nhìn thấy đầu tiên, để nó mờ rồi mới hiện
-            là mất luôn cảm giác mở trang ra là thấy ngay sản phẩm. */}
-        {heroVideo ? (
-          <div className="container hero-video">
-            <div className={`video-showcase-media${media.heroVideoMobile ? ' has-mobile' : ''}`}>
-              <HeroVideo
-                src={heroVideo.url}
-                mobileSrc={media.heroVideoMobile?.url}
-                alt={heroVideo.alt || siteConfig.heroImageAlt}
-              />
-            </div>
+        {/* Mô tả và nút nằm dưới sơ đồ: xem hình trước, rồi tới lời mời. */}
+          <div className="container hero-side">
+            <Reveal as="p" className="lede">
+              Khách chạm điện thoại hoặc quét mã là mở thẳng form đánh giá.
+            </Reveal>
+
+            {/* Một viên thuốc đen + một link chữ — như nút "Tải cho Mac" của tryonenotch. Cặp nút
+                kim loại trước đây không ăn với hero chữ phẳng mới: hai khối bóng loáng cỡ lớn
+                giành hết sự chú ý của tiêu đề. Nút phụ hạ xuống thành link để không tranh với
+                nút chính. */}
+            <Reveal as="div" className="hero-actions">
+              <Link className="btn btn-lg btn-primary" href="/lien-he">
+                <PhoneIcon className="i" />
+                Liên hệ đặt hàng
+              </Link>
+              <Link className="btn btn-lg btn-text" href="#san-pham">
+                Xem sản phẩm
+                <ArrowRightIcon className="i" />
+              </Link>
+            </Reveal>
+            <Reveal as="ul" className="hero-meta" aria-label="Điểm nổi bật">
+              {highlights.slice(0, 3).map(({ title }) => <li key={title}>{title}</li>)}
+            </Reveal>
           </div>
-        ) : (
-          <div className="model-showcase">
-            <Standee3D models={standeeModels} />
-          </div>
-        )}
 
       </section>
 
@@ -274,29 +242,26 @@ export default async function HomePage() {
 
       {/* ============ MÔ HÌNH 3D ============ */}
       {/* Mô hình 3D của chính sản phẩm, khách tự xoay/lật xem mặt sau, mặt đáy — xem
-          components/Standee3D.jsx. Trước đây nằm trong Hero; giờ Hero chiếu video, mô hình
-          chuyển xuống đây (đúng chỗ section video cũ). Chưa có video thì mô hình vẫn ở Hero và
-          section này ẩn, không hiện hai mô hình. */}
-      {heroVideo && (
-        <section className="section" id="mo-hinh-3d">
-          <div className="container">
-            <Reveal as="header" className="section-head">
-              <p className="kicker">Xem mẫu 3D</p>
-              <h2>Xoay, lật, xem kỹ từng mẫu trước khi đặt</h2>
-            </Reveal>
-          </div>
-          <Reveal as="div" className="model-showcase" delay={80}>
-            <Standee3D models={standeeModels} />
+          components/Standee3D.jsx. */}
+      <section className="section" id="mo-hinh-3d">
+        <div className="container">
+          <Reveal as="header" className="section-head">
+            <p className="kicker">Xem mẫu 3D</p>
+            <h2>Xoay, lật, xem kỹ từng mẫu trước khi đặt</h2>
           </Reveal>
-        </section>
-      )}
+        </div>
+        <Reveal as="div" className="model-showcase" delay={80}>
+          <Standee3D models={standeeModels} />
+        </Reveal>
+      </section>
 
       {/* ============ CÁCH HOẠT ĐỘNG ============ */}
       <section className="section section-alt" id="cach-hoat-dong">
         <div className="container">
           <Reveal as="header" className="section-head">
             <p className="kicker">Cách hoạt động</p>
-            <h2>Rút gọn tất cả xuống còn <em className="marker">một bước</em></h2>
+            <h2>Rút gọn tất cả xuống còn một bước</h2>
+            <TitleArt name="cach-hoat-dong" />
           </Reveal>
 
           {/* Thẻ so sánh bên trái cao bằng video bên phải. Video demo là khổ DỌC 9:16 nên chỉ
@@ -308,10 +273,16 @@ export default async function HomePage() {
               chuỗi bước — bản cũ dùng công tắc gạt, khách phải bấm mới thấy được phía kia. */}
           <div className={`howto${media.demoVideo ? ' has-video' : ''}`} id="giai-phap">
             <Reveal as="div" className="howto-compare">
-              <p className="howto-lede">
-                Không cần mở app, không cần dò tìm tên quán trên bản đồ — <strong>khách chạm
-                điện thoại vào bảng NFC hoặc quét mã QR là trang đánh giá mở ra ngay.</strong>
-              </p>
+              <div className="howto-art">
+                <img
+                  src="/assets/img/cach-hoat-dong.webp"
+                  alt="Khách đưa điện thoại chạm vào standee QR ở quầy, nhân viên đứng sau quầy mỉm cười"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
 
               <div className="howto-flows">
                 {howtoFlows.map(({ label, count, steps, accent }) => (
@@ -342,45 +313,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ============ ẢNH DÙNG THẬT ============ */}
-      {/* Ảnh "một chạm ra kết quả": tay cầm standee + điện thoại đang mở form đánh giá.
-          Đặt ngay sau phần "Cách hoạt động" vì nó chính là ảnh chứng minh cho đoạn vừa đọc.
-          Mượn nguyên khuôn .product-split của phần Sản phẩm bên dưới để không đẻ thêm một
-          kiểu bố cục mới — ảnh một bên, chữ một bên, tự xuống hàng dưới 860px. */}
-      <section className="section" id="dung-that">
-        <Reveal as="div" className="product-split usage-split">
-          <div className="product-split-media">
-            <ProgressiveImg
-              src="/assets/img/qc.webp"
-              alt="Một tay cầm standee QR có logo Google, tay kia cầm điện thoại đang mở sẵn form đánh giá 5 sao"
-              sizes="(min-width: 860px) 50vw, 100vw"
-            />
-          </div>
-
-          <div className="product-split-copy">
-            <p className="kicker">Khách thấy gì</p>
-            <h3>Chạm xong là form đánh giá đã nằm sẵn trên tay khách</h3>
-            <p className="product-split-desc">
-              Không có bước trung gian nào: không mở app, không gõ tên quán, không dò trên bản
-              đồ. Khách chỉ việc chọn sao rồi bấm gửi.
-            </p>
-
-            <ul className="product-split-ticks">
-              <li>Chạm NFC hoặc quét QR đều được, tuỳ điện thoại của khách</li>
-              <li>Trang đánh giá mở thẳng đúng quán của bạn</li>
-              <li>Cả quá trình gọn trong vài giây, ngay tại quầy</li>
-            </ul>
-
-            <div className="product-split-actions">
-              <Link className="btn btn-primary" href="/lien-he">
-                <PhoneIcon className="i" />
-                Liên hệ đặt hàng
-              </Link>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
       {/* ============ SẢN PHẨM ============ */}
       {/* Khuôn "split" của Samsung: mỗi dòng sản phẩm chiếm trọn một dải ngang riêng, ảnh thật
           cỡ lớn một bên, chữ bên kia, và ĐỔI CHIỀU luân phiên để mắt không đi thẳng một mạch.
@@ -390,6 +322,7 @@ export default async function HomePage() {
           <Reveal as="header" className="section-head">
             <p className="kicker">Sản phẩm</p>
             <h2>Hai kiểu, chọn theo không gian quán</h2>
+            <TitleArt name="title-san-pham" />
           </Reveal>
         </div>
 
@@ -403,20 +336,12 @@ export default async function HomePage() {
                 <div className="product-tile-copy">
                   <p className="kicker">{p.kicker}</p>
                   <h3>{p.title}</h3>
-                  <p className="product-tile-desc">{p.body}</p>
+                  <p className="product-tile-desc">{p.short}</p>
                   <div className="product-tile-buy">
                     {p.priceFrom && (
-                      <div className="product-tile-prices">
-                        <p className="product-tile-price">
-                          <span>Mua đứt</span> <b>{p.priceFrom}</b>
-                        </p>
-                        {p.monthly && (
-                          <p className="product-tile-monthly">
-                            hoặc trả theo tháng: <b>{p.monthly.upfrontPrice}</b> lúc mua
-                            + <b>{p.monthly.monthlyFee}</b>/tháng
-                          </p>
-                        )}
-                      </div>
+                      <p className="product-tile-price">
+                        <span>Chỉ</span> <b>{p.priceFrom}</b>
+                      </p>
                     )}
                     <Link className="btn btn-primary" href={p.href}>
                       {p.detail}
@@ -435,79 +360,32 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
+
+        {/* Cùng hệ sinh thái QuickTap: các sản phẩm của QuickTap Hospitality (site riêng, cùng chủ).
+            Link ra ngoài, mở tab mới, KHÔNG nofollow. Mô tả lấy từ quicktaphospitality.com. */}
+        <div className="container">
+          <Reveal as="header" className="section-head eco-head">
+            <p className="kicker">Cùng hệ sinh thái QuickTap</p>
+            <h3 className="eco-title">Thêm cho khách sạn, homestay</h3>
+          </Reveal>
+          <ul className="eco-grid">
+            {ecosystem.map((e, i) => (
+              <Reveal as="li" key={e.title} delay={i * 80}>
+                <a className="eco-card" href={e.href} target="_blank" rel="noopener">
+                  <span className={e.contain ? 'eco-media is-contain' : 'eco-media'}>
+                    <img src={e.img} alt={e.imgAlt} loading="lazy" />
+                  </span>
+                  <span className="eco-tag">{e.tag}</span>
+                  <strong>{e.title}</strong>
+                  <span className="eco-desc">{e.desc}</span>
+                  <span className="eco-more">{e.cta} ↗</span>
+                </a>
+              </Reveal>
+            ))}
+          </ul>
+          <p className="eco-foot"><Link href="/kham-pha/cung-nha-quicktap">Xem cách các sản phẩm QuickTap làm việc cùng nhau →</Link></p>
+        </div>
       </section>
-
-      {/* ============ CÁCH MUA ============ */}
-      {/* Hai cách mua đặt cạnh nhau, giá lấy từ Airtable (mẫu rẻ nhất mỗi dòng). Ẩn cả khối khi
-          chưa có mẫu nào bán theo tháng — hai ô mà một ô trống thì không còn là "chọn một trong
-          hai". id="cach-mua" để trang mẫu và giỏ hàng trỏ về đây. */}
-      {hasMonthly && (
-        <section className="section section-alt" id="cach-mua">
-          <div className="container">
-            <Reveal as="header" className="section-head">
-              <p className="kicker">Cách mua</p>
-              <h2>Mua đứt, hoặc <em className="marker marker-yellow">trả theo tháng</em></h2>
-              <p className="section-sub">Cùng một chiếc thẻ, chọn cách trả tiền hợp với quán bạn.</p>
-            </Reveal>
-
-            <div className="plan-cards">
-              <Reveal as="article" className="plan-card">
-                <h3>{siteConfig.plans.buy.label}</h3>
-                <p className="plan-card-lead">{siteConfig.plans.buy.short}</p>
-                <div className="plan-card-table" role="table" aria-label="Giá mua đứt">
-                  <div className="plan-row plan-row-head" role="row">
-                    <span role="columnheader">Sản phẩm</span>
-                    <span role="columnheader">Giá mua đứt</span>
-                  </div>
-                  {showcase.filter((p) => p.priceFrom).map((p) => (
-                    <div className="plan-row" role="row" key={p.id}>
-                      <span role="cell">{p.title}</span>
-                      <b role="cell">{p.priceFrom}</b>
-                    </div>
-                  ))}
-                </div>
-                <ul className="plan-card-ticks">
-                  <li>Trả một lần, dùng mãi</li>
-                  <li>Không phí hằng tháng, không bao giờ hết hạn</li>
-                  <li>
-                    Mua nhiều giảm thêm:{' '}
-                    {[...siteConfig.quantityTiers]
-                      .sort((x, y) => x.minQty - y.minQty)
-                      .map((t) => `từ ${t.minQty} cái giảm ${Math.round(t.rate * 100)}%`)
-                      .join(', ')}
-                  </li>
-                </ul>
-              </Reveal>
-
-              <Reveal as="article" className="plan-card plan-card-accent" delay={80}>
-                <h3>{siteConfig.plans.monthly.label}</h3>
-                <p className="plan-card-lead">{siteConfig.plans.monthly.short}</p>
-                <div className="plan-card-table plan-card-table-3" role="table" aria-label="Giá trả theo tháng">
-                  <div className="plan-row plan-row-head" role="row">
-                    <span role="columnheader">Sản phẩm</span>
-                    <span role="columnheader">Trả lúc mua</span>
-                    <span role="columnheader">Phí hằng tháng</span>
-                  </div>
-                  {showcase.filter((p) => p.monthly).map((p) => (
-                    <div className="plan-row" role="row" key={p.id}>
-                      <span role="cell">{p.title}</span>
-                      <b role="cell" data-label="Trả lúc mua">{p.monthly.upfrontPrice}</b>
-                      <b role="cell" data-label="Phí hằng tháng">{p.monthly.monthlyFee}</b>
-                    </div>
-                  ))}
-                </div>
-                <p className="plan-card-foot">Giá trả lúc mua đã gồm tháng đầu. Phí hằng tháng tính từ tháng thứ 2.</p>
-                <ul className="plan-card-ticks">
-                  <li>Chuyển khoản tiện lợi, nội dung là mã thẻ</li>
-                  <li>Trả trước tối đa {maxPrepayMonths} tháng, đóng sớm không mất ngày nào</li>
-                  <li>Nhắc hạn trước {remindDaysBefore} ngày</li>
-                  <li>Ngưng đóng thì thẻ tạm ngưng, đóng lại là chạy ngay, giữ nguyên link review</li>
-                </ul>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* ============ DÀN MẪU CÓ SẴN ============ */}
       {/* Trước đây chỗ này là lưới mosaic ghép từ ảnh Airtable, mỗi ô dẫn vào một trang mẫu.
@@ -516,16 +394,17 @@ export default async function HomePage() {
 
           Ảnh nền trắng nên phải lồng trong thẻ nền trắng: đặt trần lên nền xám của
           .section-alt sẽ lộ ra một hình chữ nhật trắng lơ lửng giữa khoảng xám. */}
-      <section className="section section-alt" id="anh-that">
-        <div className="container">
+      <section className="section" id="anh-that">
+        <div className="container split">
           <Reveal as="header" className="section-head">
             <p className="kicker">Mẫu có sẵn</p>
             <h2>Chọn màu hợp với không gian quán</h2>
             <p className="section-sub">
-              Cùng một chiếc bảng NFC, đổi màu và nền tảng đánh giá theo quán bạn — hoặc in
-              riêng theo logo và màu thương hiệu.
+              Đổi màu và nền tảng đánh giá theo quán bạn.
             </p>
+            <TitleArt name="title-mau" />
           </Reveal>
+          <div className="split-body">
 
           <Reveal as="div" className="lineup-photo" delay={80}>
             <ProgressiveImg
@@ -540,6 +419,7 @@ export default async function HomePage() {
             {' · '}
             <Link href="/san-pham/standee">Standee QR</Link>
           </Reveal>
+          </div>
         </div>
       </section>
 
@@ -548,16 +428,16 @@ export default async function HomePage() {
         <div className="container">
           <Reveal as="header" className="section-head">
             <p className="kicker">Thiết kế riêng</p>
-            <h2>In theo logo &amp; màu thương hiệu của bạn <em className="marker marker-yellow">giá không đổi</em></h2>
+            <h2>In theo logo &amp; màu thương hiệu của bạn</h2>
             <p className="section-sub">
-              Tải logo lên là thấy ngay nó nằm trên bảng, kéo chỉnh cho vừa ý rồi gửi —
-              hoặc cứ gửi logo để chúng tôi lên mẫu cho bạn duyệt trước khi in.
+              Tải logo lên, xem mẫu ngay. Giá không đổi.
             </p>
             {/* Cùng kiểu viên thuốc đen với nút chính ở hero. */}
             <Link className="btn btn-lg btn-primary section-head-cta" href="/thiet-ke-rieng">
               Tự lên mẫu ngay
               <ArrowRightIcon className="i" />
             </Link>
+            <TitleArt name="thiet-ke" />
           </Reveal>
 
           {/* Gallery nằm trong .container, thẳng lề với phần chữ phía trên. Bảng Airtable chưa
@@ -580,6 +460,7 @@ export default async function HomePage() {
           <Reveal as="header" className="section-head">
             <p className="kicker">Lợi ích</p>
             <h2>Vì sao nên đặt một chiếc ngay tại quầy</h2>
+            <TitleArt name="loi-ich" />
           </Reveal>
 
           {/* Danh sách đánh số kiểu biên tập: bỏ icon, chỉ còn số thứ tự nhỏ màu nhấn, tiêu đề
@@ -614,12 +495,12 @@ export default async function HomePage() {
           </Reveal>
 
           <ul className="industries">
-            {/* Minh hoạ phẳng kiểu hoạt hình vẽ bằng SVG (components/IndustryArt.jsx), thay cho
-                ảnh chụp thật trước đây — cùng một phong cách cho cả 6 ô. */}
+            {/* Sáu ô cắt từ cùng một tờ tranh (public/assets/img/nganh-<id>.webp) — thêm ngành
+                mới trong data/industries.js thì phải thêm ảnh cùng tên. */}
             {industries.map(({ id, label }, i) => (
               <Reveal as="li" className="industry" key={id} delay={(i % 6) * 45}>
                 <span className="industry-media" aria-hidden="true">
-                  <IndustryArt id={id} className="industry-art" />
+                  <img src={`/assets/img/nganh-${id}.webp`} alt="" width="520" height="520" loading="lazy" decoding="async" />
                 </span>
                 <span className="industry-label">{label}</span>
               </Reveal>
@@ -633,12 +514,14 @@ export default async function HomePage() {
       {/* Liên kết nội bộ từ trang mạnh nhất (trang chủ) sang blog — cách nhanh nhất để Google
           tìm và đánh giá cao bài mới. Không có bài thì không hiện khối. */}
       {getAllPosts().length > 0 && (
-        <section className="section section-alt" id="blog">
-          <div className="container">
+        <section className="section" id="blog">
+          <div className="container split">
             <Reveal as="header" className="section-head">
               <p className="kicker">Blog</p>
               <h2>Kinh nghiệm tăng đánh giá cho quán</h2>
+              <TitleArt name="title-blog" />
             </Reveal>
+            <div className="split-body">
             <ul className="blog-list">
               {getAllPosts().slice(0, 3).map((p, i) => (
                 <Reveal as="li" key={p.slug} className="blog-card" delay={i * 60}>
@@ -657,20 +540,23 @@ export default async function HomePage() {
                 blog vận hành khách sạn, homestay của QuickTap Hospitality
               </a>.
             </Reveal>
+            </div>
           </div>
         </section>
       )}
 
+      <InstagramFeed />
+
       <section className="section" id="faq">
-        {/* .faq-layout: desktop chia hai cột, tiêu đề trái — danh sách phải (xem globals.css). */}
-        <div className="container faq-layout">
+        <div className="container">
           <Reveal as="header" className="section-head">
             <p className="kicker">Câu hỏi thường gặp</p>
             <h2>Còn thắc mắc gì trước khi đặt hàng?</h2>
+            <TitleArt name="hoi-dap" />
           </Reveal>
           <div>
             <Reveal as="div">
-              <FaqAccordion items={allFaqs} />
+              <FaqAccordion items={faqs} />
             </Reveal>
 
             {/* Lưu ý này trước đây nằm ở chân hero — một câu dài giữa toàn cụm ngắn, làm hero
@@ -690,7 +576,7 @@ export default async function HomePage() {
           '@graph': [
             localBusinessSchema,
             websiteSchema,
-            faqSchema(allFaqs),
+            faqSchema(faqs),
           ],
         }}
       />
