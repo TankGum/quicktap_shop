@@ -217,34 +217,60 @@ export default function Header({ productLinks }) {
             </button>
 
             <div className="nav-dropdown" id="nav-products">
-              <ul>
-                {PRODUCT_LINKS.map((p) => (
-                  <li key={p.href}>
-                    <Link
-                      href={p.href}
-                      aria-current={isActive(p.href) ? 'page' : undefined}
-                      onClick={() => setProductsOpen(false)}
-                    >
-                      {/* alt rỗng: tên sản phẩm nằm ngay bên cạnh, đặt alt nữa thì trình đọc
-                          màn hình đọc đúng một cái tên hai lần cho mỗi mục. */}
-                      {p.image && (
-                        <ProgressiveImg
-                          className="nav-thumb"
-                          src={p.image}
-                          alt=""
-                          sizes="44px"
-                        />
-                      )}
-                      <span className="nav-dropdown-title">{p.label}</span>
-                    </Link>
-                  </li>
+              <div className="nav-mega">
+                <div>
+                  <p className="nav-mega-title">QuickTap Review</p>
+                  <ul>
+                    {PRODUCT_LINKS.map((p) => (
+                      <li key={p.href}>
+                        <Link
+                          href={p.href}
+                          aria-current={isActive(p.href) ? 'page' : undefined}
+                          onClick={() => setProductsOpen(false)}
+                        >
+                          {/* alt rỗng: tên sản phẩm nằm ngay bên cạnh, đặt alt nữa thì trình đọc
+                              màn hình đọc đúng một cái tên hai lần cho mỗi mục. */}
+                          {p.image && (
+                            <ProgressiveImg className="nav-thumb" src={p.image} alt="" sizes="44px" />
+                          )}
+                          <span className="nav-dropdown-title">{p.label}</span>
+                        </Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link href="/thiet-ke-rieng" onClick={() => setProductsOpen(false)}>
+                        <img className="nav-thumb" src="/assets/eco/menu/logo.webp" alt="" loading="lazy" />
+                        <span className="nav-dropdown-title">In theo logo của quán</span>
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+
+                {siteConfig.familyMenu.map((g) => (
+                  <div key={g.name}>
+                    <p className="nav-mega-title">{g.name}</p>
+                    <ul>
+                      {g.items.map((i) => (
+                        <li key={i.href}>
+                          <a href={i.href} target="_blank" rel="noopener" onClick={() => setProductsOpen(false)}>
+                            <img className="nav-thumb" src={i.img} alt="" loading="lazy" />
+                            <span className="nav-dropdown-title">
+                              {i.label}
+                              <small>{i.desc}</small>
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-                <li className="nav-dropdown-all">
+
+                <div className="nav-dropdown-all">
                   <Link href={PRODUCTS_HREF} onClick={() => setProductsOpen(false)}>
                     Xem tất cả sản phẩm
                   </Link>
-                </li>
-              </ul>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -294,6 +320,7 @@ export default function Header({ productLinks }) {
         {/* Nút đóng nằm TRONG sidebar: sidebar phủ lên cả header nên nút trên header
             sẽ bị che, không bấm được. */}
         <div className="mobile-nav-head">
+          <img className="mobile-nav-brand" src="/assets/img/logo-mark.png" alt="" width="550" height="243" />
           <button
             type="button"
             className="nav-toggle mobile-nav-close"
@@ -384,6 +411,28 @@ export default function Header({ productLinks }) {
           ))}
         </ul>
 
+        <div className="mobile-nav-family">
+          {siteConfig.familyMenu.map((g) => (
+            <div key={g.name}>
+              <p className="nav-mega-title">{g.name}</p>
+              {g.items.map((i) => (
+                <a key={i.href} href={i.href} target="_blank" rel="noopener" onClick={() => setMenuOpen(false)}>
+                  <img className="nav-thumb" src={i.img} alt="" loading="lazy" />
+                  <span className="nav-dropdown-title">
+                    {i.label}
+                    <small>{i.desc}</small>
+                  </span>
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        {/* Ghim đáy menu: hai cách liên hệ nhanh nhất, khỏi phải cuộn xuống chân trang. */}
+        <div className="mobile-nav-contact">
+          <a className="btn btn-primary" href={siteConfig.phoneHref}>Gọi {siteConfig.phoneDisplay}</a>
+          <a className="btn btn-outline" href={siteConfig.zaloHref} target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+        </div>
       </nav>
     </>
   );

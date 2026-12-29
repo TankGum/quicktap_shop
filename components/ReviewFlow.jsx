@@ -37,6 +37,18 @@ const START = 24;
 const END = 60;
 const Y = [10, 30, 50, 70, 90]; // tâm của 5 thẻ khách, tính theo % chiều cao (và bề ngang khi xếp dọc)
 
+// Đường nối uốn một nhịp hình sin. Chấm chạy theo cùng công thức, viết sẵn trong keyframes rf-* ở
+// globals.css — đổi số nhịp thì sửa cả hai. Nửa trên và nửa dưới uốn đối xứng nhau.
+const WAVE = 2.5; // biên độ, tính theo % ô chứa
+const amp = (from) => (from > 50 ? -WAVE : WAVE);
+const wave = (from, tall) =>
+  Array.from({ length: 41 }, (_, i) => {
+    const t = i / 40;
+    const along = +(t * 100).toFixed(1);
+    const across = +(from + (50 - from) * t + amp(from) * Math.sin(2 * Math.PI * t)).toFixed(2);
+    return `${i ? 'L' : 'M'}${tall ? `${across} ${along}` : `${along} ${across}`}`;
+  }).join(' ');
+
 export default function ReviewFlow() {
   const rootRef = useRef(null);
   const [step, setStep] = useState(0); // số lượt chạm đã xảy ra
@@ -82,13 +94,13 @@ export default function ReviewFlow() {
       {/* Đường nối trái: 5 khách chụm vào standee. Hai bộ vẽ sẵn cho ngang và dọc. */}
       <div className="rf-wires rf-in" aria-hidden="true">
         <svg className="rf-wide" viewBox="0 0 100 100" preserveAspectRatio="none">
-          {Y.map((y) => <line key={y} x1="0" y1={y} x2="100" y2="50" />)}
+          {Y.map((y) => <path key={y} d={wave(y, false)} />)}
         </svg>
         <svg className="rf-tall" viewBox="0 0 100 100" preserveAspectRatio="none">
-          {Y.map((y) => <line key={y} x1={y} y1="0" x2="50" y2="100" />)}
+          {Y.map((y) => <path key={y} d={wave(y, true)} />)}
         </svg>
         {Y.map((y, i) => (
-          <i key={y} className="rf-dot" style={{ '--from': `${y}%`, background: COLORS[i], animationDelay: `${-ORDER[i] * 0.72}s` }} />
+          <i key={y} className="rf-dot" style={{ '--from': `${y}%`, '--amp': `${amp(y)}%`, background: COLORS[i], animationDelay: `${-ORDER[i] * 0.72}s` }} />
         ))}
       </div>
 
@@ -98,11 +110,11 @@ export default function ReviewFlow() {
 
       <div className="rf-wires rf-out" aria-hidden="true">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <line className="rf-wide" x1="0" y1="50" x2="100" y2="50" />
-          <line className="rf-tall" x1="50" y1="0" x2="50" y2="100" />
+          <path className="rf-wide" d={wave(50, false)} />
+          <path className="rf-tall" d={wave(50, true)} />
         </svg>
         {[0, 1, 2].map((i) => (
-          <i key={i} className="rf-dot" style={{ animationDelay: `${-i * 1.2}s` }} />
+          <i key={i} className="rf-dot" style={{ '--from': '50%', '--amp': `${WAVE}%`, animationDelay: `${-i * 1.2}s` }} />
         ))}
       </div>
 

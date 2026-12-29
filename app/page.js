@@ -172,7 +172,6 @@ export default async function HomePage() {
     <>
       {/* ============ HERO ============ */}
       <section className="hero" id="top">
-        <div className="hero-glow" aria-hidden="true" />
 
         {/* Bố cục hero theo tryonenotch.com: nhãn thương hiệu viết tay trong viên thuốc đen →
             tiêu đề → một câu mô tả → ghi chú tay + nút → dòng thông tin nhỏ, RỒI mới tới hình
@@ -184,7 +183,7 @@ export default async function HomePage() {
               aria-hidden, để tên tiêu đề với trình đọc màn hình vẫn chỉ là câu chữ. */}
           <Reveal as="h1">
             Tăng đánh giá 5{'\u00a0'}sao<br />
-            <em>
+            <em className="marker marker-yellow">
               chỉ với 1 chạm
               <span className="hero-tag" aria-hidden="true">
                 <svg className="hero-tag-string" viewBox="0 0 40 44" fill="none">
