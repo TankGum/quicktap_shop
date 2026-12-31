@@ -25,6 +25,7 @@ import { localBusinessSchema, websiteSchema, faqSchema } from '@/lib/schema';
 import { parsePrice } from '@/lib/cartPricing.mjs';
 import { getAllPosts } from '@/lib/blog';
 import BlogCard from '@/components/BlogCard';
+import CustomerLogos from '@/components/CustomerLogos';
 
 // Trang chủ trước đây KHÔNG có khối metadata riêng — nó là trang DUY NHẤT của site thiếu thẻ
 // canonical, mà lại là trang quan trọng nhất. Thiếu canonical thì mọi biến thể URL cùng trỏ về
@@ -485,6 +486,8 @@ export default async function HomePage() {
           </ul>
         </div>
       </section>
+
+      <CustomerLogos />
 
       {/* ============ ĐỐI TƯỢNG PHÙ HỢP ============ */}
       <section className="section section-alt" id="doi-tuong">

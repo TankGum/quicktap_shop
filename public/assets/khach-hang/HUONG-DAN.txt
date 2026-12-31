@@ -1,0 +1,3 @@
+Bỏ file logo khách vào thư mục này (PNG nền trong là đẹp nhất; jpg, webp, svg cũng được).
+Tên file = tên quán, ví dụ "Cà phê Mộc.png". File có tên bắt đầu bằng "mau-" không hiện trên web.
+Mục "Khách hàng" trên trang chủ tự hiện khi có ít nhất 1 logo thật. Thêm xong thì commit + push.

@@ -1,6 +1,6 @@
 'use client';
 
-// Máy tính, khung chat đang đóng: một tab nhỏ ở mép phải; đưa chuột ra sát mép thì hiện cột
+// Máy tính, khung chat đang đóng: thẻ nút Tapi ở mép phải; đưa chuột ra sát mép thì hiện cột
 // hẹp 56px. Bấm vào đâu cũng mở. Kiểu dáng ở .chat-edge trong globals.css.
 
 import { forwardRef, useEffect, useLayoutEffect, useState } from 'react';
@@ -51,7 +51,8 @@ const ChatEdge = forwardRef(function ChatEdge({ label, name, hidden, onOpen }, r
   return (
     <div className="chat-edge">
       <button ref={ref} type="button" className="chat-edge-tab" aria-label={label} title={name} onClick={onOpen}>
-        <ChatOrb size={24} />
+        <ChatOrb size={32} />
+        <span className="chat-tab-name">{name}</span>
       </button>
       {/* Cùng một nút, to hơn: bàn phím và trình đọc màn hình đã có nút ở trên. */}
       <button

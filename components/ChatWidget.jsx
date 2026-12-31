@@ -15,7 +15,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 // đóng gói vào bundle của chính mình lúc build — KHÔNG có request nào ra CDN ngoài lúc chạy,
 // vẫn đúng nguyên tắc của repo (xem README). Tree-shaking nên chỉ hai icon dưới đây được gói,
 // không kéo theo cả bộ.
-import { ArrowUp, Check, ChevronDown, ChevronsRight, Copy, Plus } from 'lucide-react';
+import { ArrowUp, Check, ChevronsRight, Copy, Plus } from 'lucide-react';
 import { splitSseEvents, sseData } from '@/lib/chatStream.mjs';
 import { siteConfig } from '@/lib/siteConfig';
 import ChatOrb, { useOrbReactions, greetOrb } from './ChatOrb';
@@ -27,7 +27,6 @@ import { useGlide, useMedia } from './chatHooks';
 // Từ WIDE trở lên khung chat là cột bên phải (không còn bong bóng nổi); từ PUSH trở lên cột
 // đẩy trang sang trái thay vì đè lên — khớp với các @media cùng số trong globals.css.
 const WIDE = '(min-width: 1024px)';
-const PUSH = '(min-width: 1400px)';
 const PHONE = '(max-width: 859px)';
 
 // Tên linh vật của khung chat — quả cầu "Tapi" (components/ChatOrb.jsx). Prompt phía server
@@ -108,24 +107,15 @@ export default function ChatWidget() {
     }
     if (!sessionIdRef.current) sessionIdRef.current = newSessionId();
 
-    // Mặc định MỞ SẴN khi khách vào trang — nhưng chỉ khi họ chưa chủ động thu nhỏ nó trong
-    // phiên này. Thu nhỏ rồi mà cứ chuyển trang là nó bật lại thì thành phiền, không phải
-    // tiện. Trạng thái nằm ở sessionStorage nên đóng tab là quên, lần sau vào lại mở như mới.
-    // Riêng khoảng 1024–1399px thì không tự mở: ở đó cột chat đè lên trang, che mất nội dung.
-    // Điện thoại cũng không: khung chat phủ kín màn hình, chỉ mở khi khách bấm.
-    //
-    // Mở trong effect chứ không phải useState(true): bản HTML tĩnh dựng lúc build không biết
-    // khách đã thu nhỏ hay chưa, để nó render sẵn trạng thái mở thì người đã thu nhỏ sẽ thấy
-    // khung loé lên một nhịp rồi mới biến mất. Mở ở đây còn được hưởng luôn hiệu ứng trượt vào.
+    // Không tự mở: vào trang chỉ thấy Tapi ló ra ở mép phải. Khách đã mở thì giữ mở khi sang
+    // trang khác (trừ điện thoại, nơi khung chat phủ kín màn hình).
     let remembered = null;
     try {
       remembered = sessionStorage.getItem(MINIMIZED_KEY);
     } catch {
       /* xem trên */
     }
-    const overlays = window.matchMedia(WIDE).matches && !window.matchMedia(PUSH).matches;
-    const phone = window.matchMedia(PHONE).matches;
-    if (!phone && (remembered === '0' || (remembered === null && !overlays))) setOpen(true);
+    if (remembered === '0' && !window.matchMedia(PHONE).matches) setOpen(true);
     setLoaded(true);
   }, []);
 
@@ -333,6 +323,7 @@ export default function ChatWidget() {
             mấp máy miệng ngay bên dưới. Bấm lại vào Tapi (hoặc nút "—" trên đầu khung) để thu
             nhỏ. (Trước đây khi mở, nút biến thành một khối đen có dấu "—".) */}
         <ChatOrb ref={fabOrbRef} size={56} mood={mood} />
+        {!open && <span className="chat-tab-name">{BOT_NAME}</span>}
       </button>
 
       {/* Dùng hidden thay vì bỏ hẳn khỏi DOM: giữ nguyên vị trí cuộn và ô nhập đang gõ dở khi
@@ -391,7 +382,7 @@ export default function ChatWidget() {
             aria-label="Thu nhỏ khung chat"
             title="Thu nhỏ (Esc)"
           >
-            {wide ? <ChevronsRight size={22} strokeWidth={2} /> : <ChevronDown size={24} strokeWidth={2.2} />}
+            <ChevronsRight size={22} strokeWidth={2.2} />
           </button>
         </header>
 

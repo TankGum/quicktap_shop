@@ -35,3 +35,4 @@ __pycache__/
 # Video quảng cáo (Remotion) — deps và bản render riêng của thư mục video/
 /video/node_modules/
 /video/out/
+logo-goc/
