@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import Link from 'next/link';
 import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
@@ -20,7 +21,7 @@ export const metadata = {
   description:
     'Bảng NFC đánh giá Google Maps 10x10cm, freeship Hà Nội — tích hợp cả chip NFC và mã QR ngay trên mặt bảng, chống nước, mặt sau có keo dán chắc. Dán lên tường, quầy thu ngân hay mặt bàn, khách chạm hoặc quét QR là mở thẳng trang đánh giá Google Maps, Booking.com, TripAdvisor.',
   alternates: { canonical: '/san-pham/bang-nfc' },
-  openGraph: { url: '/san-pham/bang-nfc', title: ogTitle, description: ogDescription },
+  openGraph: { url: '/san-pham/bang-nfc', title: ogTitle, description: ogDescription, images: ogImages },
   twitter: { title: ogTitle, description: ogDescription },
 };
 

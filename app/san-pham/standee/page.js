@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import Link from 'next/link';
 import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
@@ -19,7 +20,7 @@ export const metadata = {
   description:
     'Standee QR review Google Maps để bàn (khổ A6), freeship Hà Nội — tích hợp QR + NFC, đứng vững trên quầy thu ngân, khách quét QR hoặc chạm NFC là mở thẳng trang đánh giá Google Maps, Booking.com, TripAdvisor. In theo logo quán, giao toàn quốc.',
   alternates: { canonical: '/san-pham/standee' },
-  openGraph: { url: '/san-pham/standee', title: ogTitle, description: ogDescription },
+  openGraph: { url: '/san-pham/standee', title: ogTitle, description: ogDescription, images: ogImages },
   twitter: { title: ogTitle, description: ogDescription },
 };
 

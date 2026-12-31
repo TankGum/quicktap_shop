@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import { products } from '@/data/products';
@@ -18,6 +19,7 @@ export const metadata = {
     'Toàn bộ trang và khối nội dung của QuickTapReview: sản phẩm, từng mẫu, thiết kế riêng, liên hệ và các trang pháp lý.',
   alternates: { canonical: '/so-do-trang' },
   openGraph: {
+    images: ogImages,
     url: '/so-do-trang',
     title: 'Bản đồ trang web',
     description: 'Toàn bộ trang và khối nội dung của QuickTapReview.',

@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import Link from 'next/link';
 import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
@@ -16,7 +17,7 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: '/kham-pha' },
-  openGraph: { url: '/kham-pha', title, description },
+  openGraph: { url: '/kham-pha', title, description, images: ogImages },
   twitter: { title, description },
 };
 

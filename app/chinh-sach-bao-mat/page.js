@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import { siteConfig } from '@/lib/siteConfig';
@@ -16,6 +17,7 @@ export const metadata = {
     'Chúng tôi thu thập những gì khi bạn gửi mẫu thiết kế hoặc đặt hàng, lưu ở đâu, trong bao lâu, và cách yêu cầu xoá dữ liệu.',
   alternates: { canonical: '/chinh-sach-bao-mat' },
   openGraph: {
+    images: ogImages,
     url: '/chinh-sach-bao-mat',
     title: 'Chính sách quyền riêng tư',
     description: 'Chúng tôi thu thập những gì, lưu ở đâu, bao lâu và cách yêu cầu xoá dữ liệu.',

@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import { siteConfig } from '@/lib/siteConfig';
@@ -14,6 +15,7 @@ export const metadata = {
     'Điều kiện sử dụng website, cách đặt hàng và xác nhận đơn, quyền với logo bạn tải lên, và giới hạn trách nhiệm.',
   alternates: { canonical: '/dieu-khoan-su-dung' },
   openGraph: {
+    images: ogImages,
     url: '/dieu-khoan-su-dung',
     title: 'Điều khoản sử dụng',
     description: 'Điều kiện sử dụng website, cách đặt hàng và xác nhận đơn, giới hạn trách nhiệm.',

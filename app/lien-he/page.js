@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import Link from 'next/link';
 import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
@@ -18,7 +19,7 @@ export const metadata = {
   description:
     'Freeship Hà Nội, đặt 1 cái cũng giao. Gọi ngay để đặt bảng NFC / standee QR đánh giá Google Maps cho quán của bạn — tư vấn nhanh, chỉ cần tên và địa chỉ quán, giao hàng toàn quốc.',
   alternates: { canonical: '/lien-he' },
-  openGraph: { url: '/lien-he', title: ogTitle, description: ogDescription },
+  openGraph: { url: '/lien-he', title: ogTitle, description: ogDescription, images: ogImages },
   twitter: { title: ogTitle, description: ogDescription },
 };
 

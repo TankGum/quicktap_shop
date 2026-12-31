@@ -1,3 +1,4 @@
+import { ogImages as defaultImages } from '@/lib/siteConfig';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Reveal from '@/components/Reveal';
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }) {
       description: post.description,
       publishedTime: post.date,
       modifiedTime: post.updated,
-      ...(ogImages ? { images: ogImages } : {}),
+      images: ogImages || defaultImages,
     },
     twitter: { title: post.title, description: post.description, ...(ogImages ? { images: ogImages } : {}) },
   };

@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import { notFound } from 'next/navigation';
 import VariantDetail from '@/components/VariantDetail';
 import { StandeeArt } from '@/components/illustrations';
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }) {
     title,
     description,
     alternates: { canonical: variant.href },
-    openGraph: { url: variant.href, title, description, ...(variant.image ? { images: [{ url: variant.image }] } : {}) },
+    openGraph: { url: variant.href, title, description, images: variant.image ? [{ url: variant.image }] : ogImages },
     twitter: { title, description },
   };
 }

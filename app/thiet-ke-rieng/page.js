@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import DesignStudio from '@/components/DesignStudio';
@@ -17,7 +18,7 @@ export const metadata = {
   description:
     'In bảng NFC / standee QR đánh giá Google Maps theo logo và màu thương hiệu của quán. Tải logo lên, kéo chỉnh vị trí và cỡ, xem ngay logo của bạn nằm trên bảng NFC 10x10cm hoặc standee A6 thật rồi gửi cho chúng tôi lên bản in. Giá không đổi so với mẫu có sẵn.',
   alternates: { canonical: '/thiet-ke-rieng' },
-  openGraph: { url: '/thiet-ke-rieng', title: ogTitle, description: ogDescription },
+  openGraph: { url: '/thiet-ke-rieng', title: ogTitle, description: ogDescription, images: ogImages },
   twitter: { title: ogTitle, description: ogDescription },
 };
 

@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import BlogCard from '@/components/BlogCard';
 import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
@@ -20,7 +21,7 @@ export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/blog' },
-  openGraph: { url: '/blog', title: TITLE, description: DESCRIPTION },
+  openGraph: { url: '/blog', title: TITLE, description: DESCRIPTION, images: ogImages },
   twitter: { title: TITLE, description: DESCRIPTION },
 };
 

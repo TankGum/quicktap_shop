@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import { siteConfig } from '@/lib/siteConfig';
@@ -15,6 +16,7 @@ export const metadata = {
     'Thông tin đơn vị bán hàng, tuyên bố về nhãn hiệu bên thứ ba và bản quyền nội dung website.',
   alternates: { canonical: '/phap-ly' },
   openGraph: {
+    images: ogImages,
     url: '/phap-ly',
     title: 'Thông tin pháp lý',
     description: 'Thông tin đơn vị bán hàng, nhãn hiệu bên thứ ba và bản quyền nội dung.',

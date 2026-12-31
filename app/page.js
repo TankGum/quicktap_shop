@@ -1,3 +1,4 @@
+import { ogImages } from '@/lib/siteConfig';
 import Link from 'next/link';
 import TitleArt from '@/components/TitleArt';
 import Reveal from '@/components/Reveal';
@@ -35,7 +36,7 @@ export const metadata = {
   // tên thương hiệu ở cuối, để template dán thêm lần nữa là thừa và làm tiêu đề bị cắt cụt.
   title: { absolute: `Bảng NFC & standee QR đánh giá Google Maps — ${siteConfig.brandName}` },
   alternates: { canonical: '/' },
-  openGraph: { url: '/' },
+  openGraph: { url: '/', images: ogImages },
 };
 
 const ART_BY_ID = { 'bang-nfc': NfcPlateArt, standee: StandeeArt };
